@@ -1,0 +1,235 @@
+/* =========================================================================
+   A-Health · RF-KRN-001 · Tokens de diseno
+   Fuente unica de verdad visual. Ningun modulo declara color literal.
+   El modo oscuro NO invierte la paleta de datos: la recalibra.
+   ========================================================================= */
+
+:root {
+  /* ---- Tipografia -------------------------------------------------- */
+  --fuente-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --fuente-lectura: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-datos: 'IBM Plex Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', monospace;
+
+  --texto-2xs: 0.6875rem;  /* 11px  · unidades, sufijos */
+  --texto-xs: 0.75rem;     /* 12px  · metadatos, ejes */
+  --texto-sm: 0.8125rem;   /* 13px  · tablas densas */
+  --texto-base: 0.9375rem; /* 15px  · cuerpo */
+  --texto-md: 1.0625rem;   /* 17px */
+  --texto-lg: 1.3125rem;   /* 21px  · titulos de seccion */
+  --texto-xl: 1.75rem;     /* 28px  · cifra destacada */
+  --texto-2xl: 2.375rem;   /* 38px  · cifra firma */
+
+  --altura-linea-ajustada: 1.15;
+  --altura-linea-normal: 1.5;
+  --altura-linea-holgada: 1.65;
+
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-fuerte: 600;
+  --peso-display: 700;
+
+  --interletra-display: -0.018em;
+  --interletra-datos: -0.005em;
+  --interletra-etiqueta: 0.045em;
+
+  /* ---- Densidad conmutable (multiplicador global) ------------------- */
+  --densidad: 1;              /* 1 comoda · 0.72 compacta */
+
+  --e0: 0px;
+  --e1: calc(2px * var(--densidad));
+  --e2: calc(4px * var(--densidad));
+  --e3: calc(8px * var(--densidad));
+  --e4: calc(12px * var(--densidad));
+  --e5: calc(16px * var(--densidad));
+  --e6: calc(24px * var(--densidad));
+  --e7: calc(32px * var(--densidad));
+  --e8: calc(48px * var(--densidad));
+  --e9: calc(64px * var(--densidad));
+
+  --alto-fila: calc(44px * var(--densidad));
+  --alto-control: calc(38px * var(--densidad));
+  /* Objetivo tactil minimo: NO se escala con densidad (WCAG 2.2 AA 2.5.8) */
+  --objetivo-tactil: 44px;
+
+  /* ---- Radios ------------------------------------------------------- */
+  --radio-contenedor: 14px;
+  --radio-control: 9px;
+  --radio-control-sm: 7px;
+  --radio-marca: 2px;
+  --radio-pastilla: 999px;
+
+  /* ---- Movimiento --------------------------------------------------- */
+  --dur-instante: 90ms;
+  --dur-rapida: 160ms;
+  --dur-normal: 240ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --curva-salida: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---- Capas -------------------------------------------------------- */
+  --z-contenido: 1;
+  --z-pegajoso: 10;
+  --z-cabecera: 20;
+  --z-panel: 30;
+  --z-sobrecapa: 40;
+  --z-emergente: 50;
+
+  --ancho-max-lectura: 68ch;
+  --ancho-panel-ia: 400px;
+  --ancho-navegacion: 244px;
+}
+
+/* =========================================================================
+   MODO CLARO — superficie e interfaz
+   ========================================================================= */
+:root,
+[data-tema='claro'] {
+  color-scheme: light;
+
+  --fondo: #ffffff;
+  --superficie-0: #ffffff;
+  --superficie-1: #f7f9fb;
+  --superficie-2: #eef2f7;
+  --superficie-3: #e4eaf2;
+  --superficie-hundida: #f2f5f9;
+
+  --texto-1: #14202e;
+  --texto-2: #4e5d72;
+  --texto-3: #8593a6;
+  --texto-invertido: #ffffff;
+
+  --linea: rgba(18, 34, 56, 0.11);
+  --linea-fuerte: rgba(18, 34, 56, 0.22);
+  --linea-sutil: rgba(18, 34, 56, 0.06);
+
+  --acento: #c9800c;
+  --acento-texto: #9a6108;
+  --acento-suave: rgba(201, 128, 12, 0.1);
+  --acento-borde: rgba(201, 128, 12, 0.34);
+
+  --foco: #1656c4;
+  --foco-halo: rgba(22, 86, 196, 0.28);
+
+  --sombra-1: 0 1px 2px rgba(18, 34, 56, 0.05);
+  --sombra-2: 0 2px 8px rgba(18, 34, 56, 0.07);
+  --sombra-3: 0 8px 28px rgba(18, 34, 56, 0.12);
+
+  /* ---- Identidad de dominio (cuatro tintas) ------------------------- */
+  --dom-C: #c9800c; /* Composicion y nutricion · circulo */
+  --dom-R: #12876f; /* Rendimiento y carga     · cuadrado */
+  --dom-K: #5b48d8; /* Valoracion clinica      · rombo */
+  --dom-P: #c33f6d; /* Psicologia              · triangulo */
+  --dom-C-suave: rgba(201, 128, 12, 0.12);
+  --dom-R-suave: rgba(18, 135, 111, 0.12);
+  --dom-K-suave: rgba(91, 72, 216, 0.12);
+  --dom-P-suave: rgba(195, 63, 109, 0.12);
+
+  /* ---- Escala semantica (independiente del dominio) ----------------- */
+  --sem-normal: #12876f;
+  --sem-atencion: #b8760a;
+  --sem-riesgo: #c0401f;
+  --sem-esperable: #5b48d8;
+  --sem-insuficiente: #b8760a;
+  --sem-no-medido: var(--texto-3);
+
+  --sem-normal-suave: rgba(18, 135, 111, 0.11);
+  --sem-atencion-suave: rgba(184, 118, 10, 0.12);
+  --sem-riesgo-suave: rgba(192, 64, 31, 0.11);
+  --sem-esperable-suave: rgba(91, 72, 216, 0.1);
+  --sem-insuficiente-suave: rgba(184, 118, 10, 0.09);
+
+  /* ---- Paleta de datos (graficos) calibrada para fondo claro -------- */
+  --dato-reticula: rgba(18, 34, 56, 0.09);
+  --dato-eje: rgba(18, 34, 56, 0.34);
+  --dato-trama: rgba(18, 34, 56, 0.26);
+  --dato-banda-ic: rgba(18, 34, 56, 0.11);
+  --dato-banda-ref: rgba(18, 135, 111, 0.1);
+  --dato-cursor: #14202e;
+  --dato-fondo-exportacion: #ffffff;
+
+  --prescrito: #6f7f95;
+  --ejecutado: #12876f;
+  --desviacion: #b8760a;
+}
+
+/* =========================================================================
+   MODO OSCURO — superficie e interfaz + paleta de datos RECALIBRADA
+   (no es una inversion: los tonos se re-eligen para luminancia sobre fondo
+    oscuro manteniendo separacion perceptual y contraste AA)
+   ========================================================================= */
+[data-tema='oscuro'] {
+  color-scheme: dark;
+
+  --fondo: #0c1320;
+  --superficie-0: #0c1320;
+  --superficie-1: #121b2a;
+  --superficie-2: #192537;
+  --superficie-3: #223047;
+  --superficie-hundida: #091020;
+
+  --texto-1: #e9eff7;
+  --texto-2: #a6b6ca;
+  --texto-3: #73849c;
+  --texto-invertido: #0c1320;
+
+  --linea: rgba(155, 185, 220, 0.16);
+  --linea-fuerte: rgba(155, 185, 220, 0.32);
+  --linea-sutil: rgba(155, 185, 220, 0.08);
+
+  --acento: #f7a823;
+  --acento-texto: #f9bd55;
+  --acento-suave: rgba(247, 168, 35, 0.14);
+  --acento-borde: rgba(247, 168, 35, 0.4);
+
+  --foco: #7fb0ff;
+  --foco-halo: rgba(127, 176, 255, 0.32);
+
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sombra-2: 0 2px 10px rgba(0, 0, 0, 0.46);
+  --sombra-3: 0 10px 34px rgba(0, 0, 0, 0.56);
+
+  --dom-C: #eba53f;
+  --dom-R: #34bfa0;
+  --dom-K: #9b8bf5;
+  --dom-P: #ef7096;
+  --dom-C-suave: rgba(235, 165, 63, 0.16);
+  --dom-R-suave: rgba(52, 191, 160, 0.16);
+  --dom-K-suave: rgba(155, 139, 245, 0.16);
+  --dom-P-suave: rgba(239, 112, 150, 0.16);
+
+  --sem-normal: #34bfa0;
+  --sem-atencion: #e5ad42;
+  --sem-riesgo: #f4785a;
+  --sem-esperable: #9b8bf5;
+  --sem-insuficiente: #e5ad42;
+  --sem-no-medido: var(--texto-3);
+
+  --sem-normal-suave: rgba(52, 191, 160, 0.16);
+  --sem-atencion-suave: rgba(229, 173, 66, 0.16);
+  --sem-riesgo-suave: rgba(244, 120, 90, 0.16);
+  --sem-esperable-suave: rgba(155, 139, 245, 0.16);
+  --sem-insuficiente-suave: rgba(229, 173, 66, 0.13);
+
+  --dato-reticula: rgba(155, 185, 220, 0.12);
+  --dato-eje: rgba(155, 185, 220, 0.44);
+  --dato-trama: rgba(180, 205, 235, 0.34);
+  --dato-banda-ic: rgba(155, 185, 220, 0.16);
+  --dato-banda-ref: rgba(52, 191, 160, 0.14);
+  --dato-cursor: #e9eff7;
+  --dato-fondo-exportacion: #ffffff; /* la exportacion es SIEMPRE blanca */
+
+  --prescrito: #8fa0b8;
+  --ejecutado: #34bfa0;
+  --desviacion: #e5ad42;
+}
+
+/* Densidad compacta: un unico multiplicador altera todo el sistema */
+[data-densidad='compacta'] { --densidad: 0.72; }
+[data-densidad='comoda'] { --densidad: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instante: 0ms;
+    --dur-rapida: 0ms;
+    --dur-normal: 0ms;
+  }
+}

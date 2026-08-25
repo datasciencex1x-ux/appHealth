@@ -1,0 +1,44 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 26px;
+  padding: 2px var(--e3);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-pastilla);
+  background: var(--superficie-0);
+  color: var(--texto-1);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--dur-rapida) var(--curva),
+    border-color var(--dur-rapida) var(--curva);
+  max-width: 100%;
+}
+.chip:hover { background: var(--superficie-2); border-color: var(--texto-3); }
+.chip:active { background: var(--superficie-3); }
+
+.etiqueta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.flecha { flex: none; opacity: 0.55; }
+.chip:hover .flecha { opacity: 1; }
+
+.referencia {
+  font-style: italic;
+  color: var(--texto-3);
+  border-left: 1px solid var(--linea);
+  padding-left: var(--e2);
+  margin-left: var(--e1);
+}
+
+/* Un chip por dominio adopta la tinta del dominio en su borde izquierdo */
+.chip[data-dominio='C'] { box-shadow: inset 3px 0 0 var(--dom-C); }
+.chip[data-dominio='R'] { box-shadow: inset 3px 0 0 var(--dom-R); }
+.chip[data-dominio='K'] { box-shadow: inset 3px 0 0 var(--dom-K); }
+.chip[data-dominio='P'] { box-shadow: inset 3px 0 0 var(--dom-P); }
+.chip[data-dominio] { padding-left: calc(var(--e3) + 3px); }
+
+.grupo { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; }

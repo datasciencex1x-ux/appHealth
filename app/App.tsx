@@ -1,0 +1,44 @@
+import { KernelDemo } from '@ah/kernel/demo';
+import { RegionDato, t, useCamino, usePermisos } from '@ah/kernel';
+import { Shell, entradaDeRol, rutaPorCamino } from '@ah/shell';
+import { PaginaEstados } from '@ah/estados';
+
+/**
+ * Composicion de la aplicacion: la shell mas el modulo que corresponde a la
+ * ruta activa. La shell no conoce los modulos; los modulos no conocen la shell.
+ */
+function Contenido() {
+  const camino = useCamino();
+  const { rolActivo } = usePermisos();
+
+  if (camino === '/kernel-demo') return <KernelDemo />;
+  if (camino === '/estados') return <PaginaEstados />;
+
+  const definicion = rutaPorCamino(camino);
+  if (!definicion) {
+    return (
+      <RegionDato
+        estado="vacio"
+        titulo={t('Esta ruta no existe')}
+        motivo={t('La dirección no corresponde a ninguna vista de la plataforma.')}
+        accion={{ texto: t('Ir a mi vista de entrada'), ruta: entradaDeRol(rolActivo) }}
+      />
+    );
+  }
+
+  return (
+    <RegionDato
+      estado="vacio"
+      titulo={t(definicion.etiqueta)}
+      motivo={t(definicion.descripcion)}
+    />
+  );
+}
+
+export function App() {
+  return (
+    <Shell>
+      <Contenido />
+    </Shell>
+  );
+}

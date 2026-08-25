@@ -1,0 +1,70 @@
+.eje { stroke: var(--dato-eje); stroke-width: 1; shape-rendering: crispEdges; }
+.reticula { stroke: var(--dato-reticula); stroke-width: 1; shape-rendering: crispEdges; }
+
+.etiquetaEje {
+  font-family: var(--fuente-datos);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--texto-3);
+}
+.tituloEje {
+  font-family: var(--fuente-lectura);
+  font-size: 10px;
+  fill: var(--texto-2);
+  letter-spacing: var(--interletra-etiqueta);
+}
+
+.trazo {
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.marca { stroke: var(--superficie-0); stroke-width: 1.2; }
+.marcaHueca { fill: var(--superficie-0); stroke-width: 1.8; }
+
+.barra { shape-rendering: crispEdges; }
+
+.bandaIc { stroke: none; opacity: 1; }
+.bandaRef { stroke: none; }
+.bordeBandaRef { fill: none; stroke-width: 1; stroke-dasharray: 3 3; }
+
+.tramaHueco { stroke: var(--linea); stroke-width: 1; }
+
+.umbral { stroke-width: 1.4; stroke-dasharray: 6 3; fill: none; }
+.etiquetaUmbral {
+  font-family: var(--fuente-datos);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.etiquetaDirecta {
+  font-family: var(--fuente-datos);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+  stroke: var(--superficie-0);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.cursor {
+  stroke: var(--dato-cursor);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 2;
+  pointer-events: none;
+}
+.cursorAsa {
+  fill: var(--dato-cursor);
+  cursor: ew-resize;
+}
+.zonaCaptura { fill: transparent; cursor: crosshair; }
+
+.vinculo {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  opacity: 0.85;
+}
