@@ -1,4 +1,4 @@
-import type { Medicion, PuntoSerie, Serie } from '../tipos';
+import type { BandaReferenciaIndividual, Medicion, PuntoSerie, Serie } from '../tipos';
 import { claveMetodo } from '../tipos';
 import { inicioSemana, soloDia } from './fechas';
 
@@ -207,4 +207,62 @@ export function valorDe(p: PuntoSerie): number {
     );
   }
   return v;
+}
+
+/* ------------------------------------------------------------------ */
+/* Banda de referencia INDIVIDUAL (RF-REN-005)                         */
+/* ------------------------------------------------------------------ */
+
+export interface OpcionesBandaIndividual {
+  /** Dias de historico que entran en cada punto de la banda. */
+  ventanaDias: number;
+  /** Amplitud en desviaciones tipicas del propio sujeto. */
+  k?: number;
+  /** Minimo de mediciones para que la banda exista. Por debajo, no hay banda. */
+  minimoMediciones?: number;
+}
+
+/**
+ * Banda derivada del HISTORICO DEL PROPIO SUJETO, no de una poblacion.
+ *
+ * Cada punto declara cuantos dias medidos lo sostienen (`nDias`). Cuando no
+ * hay suficientes, NO se emite banda: una banda sostenida por tres noches no
+ * es una referencia, es ruido con forma de referencia.
+ */
+export function bandaIndividual(
+  puntos: readonly PuntoSerie[],
+  o: OpcionesBandaIndividual,
+): BandaReferenciaIndividual[] {
+  const { ventanaDias, k = 1, minimoMediciones = Math.max(5, Math.round(ventanaDias * 0.3)) } = o;
+  const salida: BandaReferenciaIndividual[] = [];
+
+  for (let i = 0; i < puntos.length; i += 1) {
+    const desde = Math.max(0, i - ventanaDias + 1);
+    const ventana = puntos.slice(desde, i + 1);
+    const valores = valoresDe(ventana);
+    if (valores.length < minimoMediciones) continue;
+    const media = valores.reduce((a, b) => a + b, 0) / valores.length;
+    const varianza =
+      valores.reduce((a, b) => a + (b - media) ** 2, 0) / Math.max(1, valores.length - 1);
+    const sd = Math.sqrt(varianza);
+    const punto = puntos[i];
+    if (!punto) continue;
+    salida.push({ t: punto.t, min: media - k * sd, max: media + k * sd, nDias: valores.length });
+  }
+  return salida;
+}
+
+/** Clasifica un valor contra la banda individual vigente en su fecha. */
+export function clasificarContraBanda(
+  valor: number | null,
+  banda: readonly BandaReferenciaIndividual[],
+  fecha: string,
+): 'normal' | 'atencion' | 'riesgo' | 'insuficiente' | 'no_medido' {
+  if (valor === null) return 'no_medido';
+  const vigente = [...banda].reverse().find((b) => b.t <= fecha);
+  if (!vigente) return 'insuficiente';
+  if (valor >= vigente.min && valor <= vigente.max) return 'normal';
+  const amplitud = vigente.max - vigente.min;
+  const desvio = valor < vigente.min ? vigente.min - valor : valor - vigente.max;
+  return desvio > amplitud ? 'riesgo' : 'atencion';
 }

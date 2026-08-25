@@ -765,6 +765,9 @@ export function permisosDe(sujetoId: string): PermisoRegistrado[] {
     { titularId: sujetoId, dominio: 'K', rol: 'medico', nivel: 'crudo', concedidoEn: base, revocable: true, versionTexto: 'v2.1' },
     { titularId: sujetoId, dominio: 'K', rol: 'entrenador', nivel: 'derivado', concedidoEn: base, revocable: true, versionTexto: 'v2.1' },
     { titularId: sujetoId, dominio: 'P', rol: 'psicologo', nivel: 'crudo', concedidoEn: base, revocable: true, versionTexto: 'v2.1' },
+    // El medico recibe el DERIVADO, no el crudo: el cortafuegos es graduado,
+    // no binario. Solo el psicologo y el titular alcanzan el dato crudo.
+    { titularId: sujetoId, dominio: 'P', rol: 'medico', nivel: 'derivado', concedidoEn: base, revocable: true, versionTexto: 'v2.1' },
   ];
   // El techo del entrenador en P es `derivado`, y solo si el titular lo concede.
   if (!s.sinConsentimientoPsico) {

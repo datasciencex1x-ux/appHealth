@@ -4,6 +4,8 @@ import { Shell, entradaDeRol, rutaPorCamino } from '@ah/shell';
 import { PaginaEstados } from '@ah/estados';
 import { PaginaFirma } from '@ah/firma';
 import { PaginaComposicion } from '@ah/composicion';
+import { PaginaPlan } from '@ah/plan';
+import { PaginaTriaje } from '@ah/triaje';
 
 /**
  * Composicion de la aplicacion: la shell mas el modulo que corresponde a la
@@ -17,6 +19,8 @@ function Contenido() {
   if (camino === '/estados') return <PaginaEstados />;
   if (camino === '/firma') return <PaginaFirma />;
   if (camino === '/comp') return <PaginaComposicion />;
+  if (camino === '/plan') return <PaginaPlan />;
+  if (camino === '/triaje') return <PaginaTriaje />;
 
   const definicion = rutaPorCamino(camino);
   if (!definicion) {

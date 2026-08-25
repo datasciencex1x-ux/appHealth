@@ -1,0 +1,168 @@
+.pagina { display: flex; flex-direction: column; gap: var(--e5); max-width: 1340px; }
+
+.barraFiltros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e4);
+  align-items: flex-end;
+  padding: var(--e4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-contenedor);
+  background: var(--superficie-1);
+}
+.contador {
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  color: var(--texto-1);
+  white-space: nowrap;
+}
+.contadorEtiqueta {
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--interletra-etiqueta);
+  color: var(--texto-3);
+  display: block;
+}
+
+.criterio {
+  font-size: var(--texto-2xs);
+  color: var(--texto-2);
+  line-height: 1.5;
+  max-width: 78ch;
+}
+
+/* Densidad alta REAL: retícula mínima, sin cebra decorativa */
+.tabla { width: 100%; border-collapse: collapse; font-size: var(--texto-sm); }
+.tabla caption {
+  caption-side: top;
+  text-align: left;
+  padding: var(--e4) var(--e5);
+  font-size: var(--texto-xs);
+  color: var(--texto-2);
+  background: var(--superficie-1);
+  border-bottom: 1px solid var(--linea);
+}
+.tabla thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--superficie-1);
+  border-bottom: 1px solid var(--linea);
+  padding: var(--e2) var(--e3);
+  text-align: left;
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  text-transform: uppercase;
+  letter-spacing: var(--interletra-etiqueta);
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+.tabla td,
+.tabla tbody th {
+  padding: var(--e2) var(--e3);
+  border-bottom: 1px solid var(--linea-sutil);
+  vertical-align: middle;
+  height: var(--alto-fila);
+}
+.tabla tbody tr:hover td,
+.tabla tbody tr:hover th { background: var(--superficie-1); }
+.tabla tbody tr[data-salvaguarda='true'] { box-shadow: inset 3px 0 0 var(--dom-P); }
+
+.nombreAtleta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--texto-1);
+  min-height: var(--objetivo-tactil);
+  justify-content: center;
+}
+.nombreAtleta:hover { color: var(--acento-texto); }
+.nombreFuerte { font-family: var(--fuente-display); font-weight: var(--peso-fuerte); font-size: var(--texto-sm); }
+.detalleAtleta { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }
+
+.celdaDominio { display: inline-flex; align-items: center; gap: var(--e2); white-space: nowrap; }
+.antiguedadCelda { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }
+.antiguedadCelda[data-caducado='true'] { color: var(--sem-atencion); font-weight: var(--peso-medio); }
+
+.celdaVacia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: 1px var(--e2);
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--radio-control-sm);
+  background-image: repeating-linear-gradient(45deg, var(--dato-trama) 0 1px, transparent 1px 6px);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  color: var(--texto-3);
+}
+
+.celdaBloqueada {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  color: var(--texto-3);
+  background-image: repeating-linear-gradient(-45deg, var(--linea) 0 1px, transparent 1px 7px);
+  padding: 1px var(--e2);
+  border-radius: var(--radio-control-sm);
+}
+
+.semaforo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  border: 1px solid;
+  border-radius: var(--radio-pastilla);
+  padding: 1px var(--e3);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  background: transparent;
+  cursor: pointer;
+  min-height: 28px;
+  white-space: nowrap;
+}
+.semaforo[data-estado='disponible'] { color: var(--sem-normal); border-color: var(--sem-normal); background: var(--sem-normal-suave); }
+.semaforo[data-estado='limitada'] { color: var(--sem-atencion); border-color: var(--sem-atencion); background: var(--sem-atencion-suave); }
+.semaforo[data-estado='no_disponible'] { color: var(--sem-riesgo); border-color: var(--sem-riesgo); background: var(--sem-riesgo-suave); }
+.semaforo[data-estado='sin_datos'] { color: var(--texto-3); border-color: var(--linea-fuerte); border-style: dashed; }
+
+.necesidad { display: inline-flex; align-items: center; gap: var(--e2); }
+.barraNecesidad {
+  display: inline-block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sem-atencion);
+  min-width: 2px;
+}
+.cifraNecesidad { font-family: var(--fuente-datos); font-variant-numeric: tabular-nums; font-size: var(--texto-2xs); color: var(--texto-2); }
+
+.desglose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  background: var(--superficie-1);
+  border-left: 3px solid var(--acento);
+}
+.lineaDesglose { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; font-size: var(--texto-xs); }
+.pesoDesglose { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }
+
+.marcaSalvaguarda {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  color: var(--dom-P);
+  font-weight: var(--peso-medio);
+}

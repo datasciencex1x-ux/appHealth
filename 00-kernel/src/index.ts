@@ -132,6 +132,8 @@ export {
 } from './dominio/incertidumbre';
 
 export {
+  bandaIndividual,
+  clasificarContraBanda,
   construirSerie,
   extension,
   extensionConMargen,
@@ -142,6 +144,7 @@ export {
   segmentos,
   valorDe,
   valoresDe,
+  type OpcionesBandaIndividual,
   type ResumenSerie,
 } from './dominio/series';
 

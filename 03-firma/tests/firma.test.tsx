@@ -184,7 +184,25 @@ describe('La plancha · RF-FIR-001 a RF-FIR-011', () => {
     expect(within(lectura).getAllByText(/Carga externa|Ferritina|Disponibilidad/).length).toBeGreaterThanOrEqual(4);
   });
 
+  it('con el derivado consentido el carril psicológico se dibuja', async () => {
+    const { container: c } = montar();
+    await waitFor(() => {
+      const psico = c.querySelector('[data-plancha="psico"]');
+      expect(psico?.querySelector('[data-primitiva="bandas-psico"]')).not.toBeNull();
+    });
+    // Es el derivado de tres niveles, nunca una puntuación.
+    const niveles = new Set(
+      [...c.querySelectorAll('[data-plancha="psico"] [data-nivel]')].map((n) => n.getAttribute('data-nivel')),
+    );
+    for (const n of niveles) expect(['verde', 'ambar', 'rojo']).toContain(n);
+  });
+
   it('con permiso psicológico ausente el carril se DECLARA bloqueado, no desaparece · RF-FIR-006', async () => {
+    // atl-007 revocó el derivado psicológico al cuerpo técnico.
+    almacenSujeto.getState().seleccionar('atl-007');
+    almacenPermisos.getState().setTitular('atl-007');
+    almacenPermisos.getState().setRolActivo('entrenador');
+    almacenPermisos.getState().cargar(await repositorioPermisos.listar('atl-007'));
     const { container: c } = montar();
     await waitFor(() => {
       const psico = c.querySelector('[data-plancha="psico"]');
