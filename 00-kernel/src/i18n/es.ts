@@ -105,6 +105,8 @@ export const es: Record<string, string> = {
   'accion.ver.grafico': 'Ver como gráfico',
   'accion.solicitar.acceso': 'Solicitar acceso al titular',
   'accion.reintentar': 'Reintentar',
+  'accion.editar': 'Editar',
+  'accion.aplicar': 'Aplicar',
   'accion.ver.fuente': 'Ver el dato que lo sostiene',
 
   /* --- Salvaguarda --------------------------------------------------- */
@@ -169,6 +171,30 @@ export const es: Record<string, string> = {
   'hito.seleccion': 'selección',
   'hito.estudios': 'estudios',
   'hito.personal': 'personal',
+
+  /* --- Dispositivos e instrumentos ------------------------------------ */
+  'clase.fc': 'frecuencia cardiaca',
+  'clase.nirs': 'espectroscopia de infrarrojo cercano',
+  'clase.bia': 'bioimpedancia',
+  'clase.dxa': 'absorciometría de rayos X de doble energía',
+  'clase.gps': 'posicionamiento y acelerometría',
+  'clase.plataforma': 'plataforma de fuerza',
+  'clase.antropometria': 'antropometría',
+  'clase.laboratorio': 'laboratorio clínico',
+  'clase.cuestionario': 'cuestionario',
+  'clase.agregador': 'agregador de wearables',
+
+  'dis.canal.activo': 'entra al expediente',
+  'dis.canal.sin_mapear': 'sin mapear',
+  'dis.canal.bloqueado': 'bloqueado por calibración',
+  'dis.canal.no_trazable': 'no trazable',
+  'dis.no_trazable.corto': 'fuente no trazable: contexto, no evidencia',
+  'dis.comparables': 'misma serie',
+  'dis.no_comparables': 'series distintas',
+  'dis.en_linea': 'en línea',
+  'dis.sync.completa': 'completa',
+  'dis.sync.parcial': 'parcial',
+  'dis.sync.fallida': 'rechazada',
 
   /* --- Graficos ------------------------------------------------------ */
   'graf.escala': 'escala',
