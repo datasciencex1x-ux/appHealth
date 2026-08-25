@@ -14,6 +14,7 @@ import { PaginaRegistro } from '@ah/registro';
 import { PaginaDispositivos } from '@ah/dispositivos';
 import { PaginaConsentimiento } from '@ah/consentimiento';
 import { PaginaInforme } from '@ah/informe';
+import { PanelIA } from '@ah/ia';
 
 /**
  * Composicion de la aplicacion: la shell mas el modulo que corresponde a la
@@ -61,7 +62,7 @@ function Contenido() {
 
 export function App() {
   return (
-    <Shell>
+    <Shell panelIA={(contexto) => <PanelIA contexto={contexto} />}>
       <Contenido />
     </Shell>
   );

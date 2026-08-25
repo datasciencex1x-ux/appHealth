@@ -1,0 +1,104 @@
+.panel { display: flex; flex-direction: column; gap: var(--e4); }
+.texto { font-size: var(--texto-sm); color: var(--texto-2); line-height: 1.65; }
+.metaNota { font-size: var(--texto-2xs); color: var(--texto-3); line-height: 1.55; }
+
+/* ============ Contexto anclado ============ */
+.contexto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e3);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-contenedor);
+  background: var(--superficie-1);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.lineaContexto { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: baseline; font-size: var(--texto-xs); }
+.etiquetaContexto { font-size: var(--texto-2xs); color: var(--texto-3); text-transform: uppercase; letter-spacing: 0.07em; }
+.valorContexto { font-family: var(--fuente-datos); color: var(--texto-1); }
+
+/* ============ Especialistas ============ */
+.especialistas { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.sugerencias { display: flex; flex-direction: column; gap: var(--e2); }
+.sugerencia {
+  text-align: left;
+  padding: var(--e3);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: var(--superficie-0);
+  color: var(--texto-1);
+  font-size: var(--texto-xs);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.sugerencia:hover { border-color: var(--linea-fuerte); }
+.sugerencia:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+/* ============ Limites declarados ============ */
+.limites { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); }
+@media (max-width: 520px) { .limites { grid-template-columns: 1fr; } }
+.columnaLimite { display: flex; flex-direction: column; gap: var(--e1); }
+.tituloLimite { font-size: var(--texto-2xs); text-transform: uppercase; letter-spacing: 0.07em; color: var(--texto-3); }
+.itemLimite { font-size: var(--texto-xs); color: var(--texto-2); line-height: 1.5; }
+
+/* ============ Estados del orquestador ============ */
+.faltan { display: flex; flex-direction: column; gap: var(--e3); }
+.falta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--e3);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--sem-atencion);
+  border-radius: var(--radio-control);
+}
+.queFalta { font-family: var(--fuente-datos); font-size: var(--texto-sm); color: var(--texto-1); }
+.bloqueado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e3);
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--radio-control);
+  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--dato-trama) 5px 6px);
+}
+.tituloEstado {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-fuerte);
+  color: var(--texto-1);
+}
+
+/* ============ Guarda que bloquea una salida ============ */
+.guarda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--sem-riesgo);
+  border-radius: var(--radio-contenedor);
+}
+.fragmento {
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-xs);
+  color: var(--texto-2);
+  padding: var(--e2);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: var(--superficie-1);
+}
+
+/* ============ Calibracion ============ */
+.calibracion { display: flex; flex-direction: column; gap: var(--e3); }
+.barraCobertura { display: flex; flex-direction: column; gap: var(--e1); }
+.pistaBarra { height: 8px; background: var(--superficie-2); border: 1px solid var(--linea); border-radius: 2px; overflow: hidden; }
+.rellenoBarra { height: 100%; background: var(--acento); }
+.marcaNominal { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }
+
+/* ============ Historial ============ */
+.historial { display: flex; flex-direction: column; gap: var(--e3); }
+.entrada { display: flex; flex-direction: column; gap: var(--e2); padding-top: var(--e3); border-top: 1px solid var(--linea); }
+.pregunta { font-size: var(--texto-sm); color: var(--texto-1); font-weight: var(--peso-fuerte); }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--e2); }
