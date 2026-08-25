@@ -34,6 +34,12 @@ if (!window.matchMedia) {
 }
 
 Element.prototype.scrollIntoView ??= () => {};
+
+/** jsdom no implementa las URL de objeto: las exportaciones a fichero las usan. */
+if (typeof URL.createObjectURL !== 'function') {
+  URL.createObjectURL = () => 'blob:ah-test';
+  URL.revokeObjectURL = () => {};
+}
 const proto = Element.prototype as unknown as Record<string, unknown>;
 proto['setPointerCapture'] ??= () => {};
 proto['releasePointerCapture'] ??= () => {};

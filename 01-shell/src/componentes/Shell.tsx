@@ -18,6 +18,7 @@ import {
   useAplicarPreferencias,
   useCamino,
   useCursorTemporal,
+  useParametro,
   usePermisos,
   useSalvaguarda,
   useSujeto,
@@ -86,18 +87,25 @@ export function Shell({ children, panelIA }: PropsShell) {
     };
   }, []);
 
+  /* ---- El sujeto viaja en la URL: los chips de evidencia y el triaje
+         navegan con `?sujeto=`, y la shell lo honra. -------------------- */
+  const sujetoEnUrl = useParametro('sujeto');
+  useEffect(() => {
+    if (sujetoEnUrl && sujetoEnUrl !== sujetoId) seleccionar(sujetoEnUrl);
+  }, [sujetoEnUrl, sujetoId, seleccionar]);
+
   /* ---- Carga del catalogo de sujetos ------------------------------- */
   useEffect(() => {
     let vivo = true;
     void repositorioSujetos.listar().then((s) => {
       if (!vivo) return;
       setSujetos(s);
-      if (!sujetoId && s[0]) seleccionar(s[0].id);
+      if (!sujetoId && s[0]) seleccionar(sujetoEnUrl ?? s[0].id);
     });
     return () => {
       vivo = false;
     };
-  }, [setSujetos, seleccionar, sujetoId]);
+  }, [setSujetos, seleccionar, sujetoId, sujetoEnUrl]);
 
   /* ---- Permisos y salvaguarda del sujeto en contexto ---------------- */
   useEffect(() => {

@@ -164,6 +164,12 @@ export const es: Record<string, string> = {
   'ciclo.sin_ciclo': 'sin ciclo',
   'ciclo.no_registrado': 'no registrado',
 
+  'hito.transicion': 'transición',
+  'hito.lesion': 'lesión',
+  'hito.seleccion': 'selección',
+  'hito.estudios': 'estudios',
+  'hito.personal': 'personal',
+
   /* --- Graficos ------------------------------------------------------ */
   'graf.escala': 'escala',
   'graf.tabla.alternativa': 'Tabla de datos de la figura',
