@@ -9,6 +9,8 @@ import { PaginaTriaje } from '@ah/triaje';
 import { PaginaRendimiento } from '@ah/rendimiento';
 import { PaginaClinica } from '@ah/clinica';
 import { PaginaPsicologia } from '@ah/psicologia';
+import { PaginaAtleta } from '@ah/atleta';
+import { PaginaRegistro } from '@ah/registro';
 
 /**
  * Composicion de la aplicacion: la shell mas el modulo que corresponde a la
@@ -27,6 +29,8 @@ function Contenido() {
   if (camino === '/rend') return <PaginaRendimiento />;
   if (camino === '/clin') return <PaginaClinica />;
   if (camino === '/psi') return <PaginaPsicologia />;
+  if (camino === '/atleta') return <PaginaAtleta />;
+  if (camino === '/registro') return <PaginaRegistro />;
 
   const definicion = rutaPorCamino(camino);
   if (!definicion) {

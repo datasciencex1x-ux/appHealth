@@ -1,7 +1,9 @@
 .raiz {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--e2);
+  max-width: 100%;
   padding: 2px var(--e2) 2px var(--e3);
   border: 1px solid var(--linea);
   border-radius: var(--radio-control);
@@ -53,3 +55,12 @@
 }
 .ventana { display: flex; align-items: center; gap: var(--e2); }
 .separador { width: 1px; align-self: stretch; background: var(--linea); margin: 0 var(--e1); }
+
+/* En pantalla estrecha el cursor se reparte en varias lineas antes que
+   provocar desplazamiento horizontal: ninguna vista movil scrollea en x. */
+@media (max-width: 720px) {
+  .raiz { width: 100%; }
+  .separador { display: none; }
+  .ventana { width: 100%; }
+  .pista { width: 100%; }
+}

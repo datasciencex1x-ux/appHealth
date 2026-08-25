@@ -1,4 +1,5 @@
 .marco {
+  overflow-x: hidden;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -125,8 +126,20 @@
 /* ---------- Movil ---------- */
 .botonNav { display: none; }
 
+/* Velo de la navegacion en movil: cerrar tocando fuera es lo esperable. */
+.veloNav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 16, 32, 0.42);
+  z-index: var(--z-sobrecapa);
+  border: 0;
+  padding: 0;
+}
+
 @media (max-width: 900px) {
   .cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .veloNav[data-abierta='true'] { display: block; }
   .navegacion {
     position: fixed;
     inset: 0 auto 0 0;

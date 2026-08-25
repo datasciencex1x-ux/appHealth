@@ -258,6 +258,13 @@ export function Shell({ children, panelIA }: PropsShell) {
       </div>
 
       <div className={css.cuerpo}>
+        <button
+          type="button"
+          className={css.veloNav}
+          data-abierta={navAbierta ? 'true' : 'false'}
+          aria-label={t('Cerrar la navegación')}
+          onClick={() => setNavAbierta(false)}
+        />
         <Navegacion abierta={navAbierta} onNavegar={() => setNavAbierta(false)} />
         <main className={css.principal} id="contenido" ref={refPrincipal} tabIndex={-1}>
           {children}
