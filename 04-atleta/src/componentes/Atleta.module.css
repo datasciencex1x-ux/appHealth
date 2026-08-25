@@ -57,6 +57,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--e3);
+  /* RF-ATL-005 · el registro esta a un toque y el objetivo tactil es >=44 px. */
   min-height: var(--objetivo-tactil);
   padding: var(--e3);
   border: 1px solid var(--linea);

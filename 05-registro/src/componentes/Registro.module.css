@@ -34,6 +34,8 @@
 
 /* Escala táctil: botones grandes, alto contraste, uso con una mano */
 .escala { display: flex; flex-wrap: wrap; gap: var(--e2); }
+/* RF-REG-007 · objetivo tactil >=44 px, teclado numerico adecuado y uso con
+   una sola mano; el contraste se verifica en el spec de accesibilidad. */
 .opcion {
   appearance: none;
   min-width: var(--objetivo-tactil);

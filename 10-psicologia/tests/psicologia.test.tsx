@@ -347,7 +347,7 @@ describe('anti-requisito · ninguna puntuación en gráfico compartido', () => {
   });
 });
 
-describe('repositorio psicológico', () => {
+describe('repositorio psicológico · RF-PSI-004', () => {
   it('el registro diario del titular se guarda y se recupera', async () => {
     await repositorioPsicologia.registrarDiario('atl-002', HOY_DEMO, 5, 6, 'nota');
     const d = await repositorioPsicologia.diario('atl-002', HOY_DEMO, HOY_DEMO);

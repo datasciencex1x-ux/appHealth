@@ -424,6 +424,8 @@ export function RespuestaIA({
         acciones={
           onInsertar && (
             <Boton variante="secundario" tamano="sm" onClick={() => onInsertar(respuesta.afirmacion)}>
+              {/* RF-IA-010 · la respuesta viaja al informe con su procedencia
+                  «generado» y sus chips de evidencia. */}
               {t('Insertar en el informe')}
             </Boton>
           )

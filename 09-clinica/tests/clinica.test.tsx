@@ -114,7 +114,7 @@ describe('valor de laboratorio · RF-CLI-004 y RF-CLI-005', () => {
 });
 
 /* ================================================================== */
-describe('expediente clínico', () => {
+describe('expediente clínico · RF-CLI-001, RF-CLI-008 y RF-CLI-013', () => {
   it('el dictamen lleva firma, fecha de emisión y caducidad · RF-CLI-002', async () => {
     const { container: c } = montar();
     await waitFor(() => {

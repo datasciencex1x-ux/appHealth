@@ -283,6 +283,8 @@ export function PaginaRendimiento() {
   const carga = useSerie({
     sujetoId,
     dominio: 'R',
+    // RF-REN-001 · carga externa (GPS/LPS) e interna (sRPE, TRIMP, FC), cada
+    // una con la frecuencia de muestreo del instrumento que la produce.
     variable: 'carga_externa',
     metodo: METODOS.gps,
     pregunta: t('¿Cuánta carga externa registró cada día?'),
@@ -577,6 +579,9 @@ export function PaginaRendimiento() {
                             {d.desviacion === null ? t('estado.no_medido') : conSigno(d.desviacion, 0)}
                           </td>
                           <td>
+                            {/* RF-REN-010 · ausencia declarada; nunca cero ni promediada.
+                                RF-REN-012 · la tabla alterna y su exportacion viajan
+                                en ingles y sobre fondo blanco. */}
                             {d.ausenciaDeclarada ? (
                               <Pastilla estado="no_medido">{d.ausenciaDeclarada}</Pastilla>
                             ) : d.desviacion === null ? (

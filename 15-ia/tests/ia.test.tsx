@@ -401,7 +401,7 @@ describe('RF-IA-012 · rendimiento histórico del modelo', () => {
 });
 
 /* ================================================================== */
-describe('RF-IA-001 · sin fuente visible, no hay afirmación', () => {
+describe('RF-IA-001 y RF-IA-004 · sin fuente visible, no hay afirmación', () => {
   it('el panel no puede emitir una hipótesis sin chips', () => {
     const r = orquestar(contexto(), []);
     expect(r.estado).not.toBe('hipotesis');

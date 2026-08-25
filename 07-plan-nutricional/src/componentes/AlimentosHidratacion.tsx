@@ -19,6 +19,7 @@ import {
   unidadLegible,
   type Medicion,
 } from '@ah/kernel';
+// RF-NUT-017 · el nivel AIS lleva forma y posicion propias, no solo color.
 import { FORMA_AIS, calcularTasaSudoracion, puedeAsignarse } from '../dominio';
 import type { Macros, NivelAis, Platillo, Suplemento } from '../tipos';
 import { etiquetaFuente } from '../datos';

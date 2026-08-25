@@ -74,6 +74,8 @@ export function calcularRequerimiento(
   const mFfm: Magnitud = { valor: ffmMedida.valor, u: uFfm, unidad: 'kg', etiqueta: 'FFM medida' };
   const ger = lineal(mFfm, 22, 500, 'kcal', 'GER (Cunningham)');
 
+  // RF-NUT-002 · factor de actividad y gasto de sesion por dia, derivados de
+  // GPS y FC, con su metodo visible junto al numero.
   const factorActividad: Magnitud = {
     valor: factorActividadBase,
     u: factorActividadBase * U_FACTOR_ACTIVIDAD,
@@ -159,6 +161,11 @@ export interface DistribucionMacros {
   totalKcal: number;
 }
 
+/**
+ * RF-NUT-004 · CHO por tramo de carga del dia, proteina constante por kg y
+ * grasa por resto; cuando el resto no alcanza el minimo, el reparto declara
+ * que es imposible en vez de forzar un numero.
+ */
 export function distribuirMacros(
   getKcal: number,
   pesoKg: number,

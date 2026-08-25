@@ -138,7 +138,7 @@ describe('columna psicológica · RF-TRI-003', () => {
   });
 });
 
-describe('pantalla de triaje', () => {
+describe('pantalla de triaje · RF-TRI-002, RF-TRI-004, RF-TRI-008 y RF-TRI-010', () => {
   it('presenta una columna por dominio con su glifo', async () => {
     render(<PaginaTriaje />);
     const tabla = await screen.findByRole('table');

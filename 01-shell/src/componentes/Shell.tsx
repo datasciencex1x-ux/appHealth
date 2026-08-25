@@ -53,6 +53,10 @@ export interface ContextoPanelIA {
 export interface PropsShell {
   children: ReactNode;
   /** Contenido del panel del orquestador. Lo inyecta la aplicacion (modulo 15). */
+  /**
+   * RF-SHL-006 · panel del orquestador, invocable desde cualquier pantalla,
+   * lateral y persistente, con memoria del contexto en que se abrio.
+   */
   panelIA?(contexto: ContextoPanelIA): ReactNode;
 }
 

@@ -310,7 +310,7 @@ describe('repositorios y fixtures · RF-KRN-017', () => {
 });
 
 /* ================================================================== */
-describe('preferencias', () => {
+describe('preferencias · RF-KRN-001', () => {
   it('el tema y la densidad se persisten', async () => {
     const { almacenPreferencias } = await import('@ah/kernel');
     almacenPreferencias.getState().setDensidad('compacta');

@@ -358,6 +358,7 @@ select.campoControl { font-family: var(--fuente-lectura); font-size: var(--texto
   border-radius: var(--radio-contenedor);
   background: var(--superficie-0);
 }
+.envoltorioTabla:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
 .tabla { width: 100%; border-collapse: collapse; font-size: var(--texto-sm); }
 .tabla caption {
   caption-side: top;

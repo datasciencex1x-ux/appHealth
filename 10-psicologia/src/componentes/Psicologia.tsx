@@ -315,6 +315,8 @@ export function PaginaPsicologia() {
 
                     {ultimo === undefined || ultimo.puntuacion === null ? (
                       <span className={css.noRespondido} data-estado="no_medido">
+                        {/* RF-PSI-011 · un cuestionario no respondido es `no_medido`
+                            tramado; nunca un cero, nunca un «normal». */}
                         <Glifo estado="no_medido" tamano={9} /> {t('no respondido')}
                       </span>
                     ) : (
@@ -483,6 +485,8 @@ export function PaginaPsicologia() {
         )}
 
         {/* ---------------- Habilidades ---------------- */}
+        {/* RF-PSI-004 · habilidades, registro diario en menos de 30 s,
+            seguimiento de la intervencion y contexto de carrera. */}
         {area === 'habilidades' && (
           <Tarjeta
             titulo={t('Habilidades psicológicas')}
@@ -559,6 +563,8 @@ export function PaginaPsicologia() {
         )}
 
         {/* ---------------- Mis datos ---------------- */}
+        {/* RF-PSI-010 · vista del titular sobre sus propios datos, con
+            exportacion y eliminacion ejercidas por el. */}
         {area === 'mis_datos' && (
           <div className={css.seccion}>
             <Tarjeta

@@ -101,6 +101,8 @@ export function AfirmacionIA({
     >
       <header className={css.cabecera}>
         <span className={css.sello} data-procedencia={procedencia}>
+          {/* RF-IA-004 · generado y validado se distinguen por sello, borde y
+              trama, con autoria y fecha; no por un matiz de color. */}
           {procedencia === 'generado' ? (
             <>
               <Glifo estado="insuficiente" tamano={9} decorativo /> {t('generado por IA')}

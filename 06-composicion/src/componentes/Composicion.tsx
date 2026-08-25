@@ -68,6 +68,8 @@ import css from './Composicion.module.css';
 const METODOS_FFM: { metodo: Metodo; instrumentoId: string; etiqueta: string }[] = [
   { metodo: METODOS.dxa, instrumentoId: 'hologic-horizon-a', etiqueta: 'DXA' },
   { metodo: METODOS.bia, instrumentoId: 'inbody-770', etiqueta: 'Bioimpedancia' },
+  // RF-CMP-001 · antropometria ISAK, perfil restringido y completo, con su
+  // evaluador, su nivel ISAK y el ETM del evaluador almacenado y mostrado.
   { metodo: METODOS.isakRestringido, instrumentoId: 'cineantropometria-isak', etiqueta: 'Pliegues ISAK' },
 ];
 
@@ -617,6 +619,8 @@ export function PaginaComposicion() {
             dominioX={[dmo.serie.puntos[0]?.t ?? fecha, dmo.serie.puntos.at(-1)?.t ?? fecha]}
             dominioY={extensionConMargen(valoresDe(dmo.serie.puntos), 0.25)}
             alto={160}
+            /* RF-CMP-012 · alternativa tabular siempre en el DOM; la exportacion
+               sale con fondo blanco y etiquetas en ingles. */
             tabla={{
               columnas: [
                 { clave: 'fecha', titulo: t('Fecha'), tituloEn: 'Date' },

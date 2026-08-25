@@ -9,6 +9,8 @@ import {
   EnvoltorioTabla,
   Fila,
   Glifo,
+  // RF-CLI-013 · toda serie clinica distingue medido de no medido y no conecta
+  // a traves de una ausencia: `Grafico` dibuja segmentos, no una polilinea.
   Grafico,
   ListaDatos,
   MarcaTramada,
@@ -269,6 +271,8 @@ export function PaginaClinica() {
         {/* ---------------- Reconocimiento ---------------- */}
         {area === 'reconocimiento' && (
           <div className={css.seccion}>
+            {/* RF-CLI-002 · dictamen con firma, emision y caducidad; la caducidad
+                es parte del dato, no una nota al pie. */}
             <div className={css.dictamen} data-dictamen={reconocimiento.dictamen} data-componente="dictamen">
               <span className={css.tituloDictamen}>
                 <Glifo
@@ -474,6 +478,7 @@ export function PaginaClinica() {
           <div className={css.seccion}>
             <Tarjeta
               titulo={t('Lesiones registradas')}
+              /* RF-CLI-007 · codificacion estandar OSTRC-H2 / consenso del COI. */
               subtitulo={t('Codificadas con OSTRC-H2 y el consenso del COI: mecanismo, tejido, gravedad, días perdidos y recidiva.')}
               dominio="K"
               nivelTitulo={3}
@@ -631,6 +636,8 @@ export function PaginaClinica() {
         )}
 
         {/* ---------------- Retorno al juego ---------------- */}
+        {/* RF-CLI-009 · retorno por fases, con criterios cumplidos y pendientes
+            y la decision compartida documentada: quien, cuando y con que postura. */}
         {area === 'rtp' && (
           <div className={css.seccion}>
             {rtp === null ? (
@@ -731,6 +738,8 @@ export function PaginaClinica() {
         )}
 
         {/* ---------------- Medicación, alergias, vacunas y AUT ---------------- */}
+        {/* RF-CLI-010 · medicacion, alergias, vacunas y autorizaciones de uso
+            terapeutico, cada una con su vigencia. */}
         {area === 'farmacia' && (
           <div className={css.rejilla}>
             <Tarjeta titulo={t('Medicación')} dominio="K" nivelTitulo={3}>

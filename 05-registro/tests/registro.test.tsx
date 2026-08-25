@@ -113,7 +113,7 @@ describe('mediciones generadas · RF-REG-005 y RF-REG-010', () => {
 });
 
 /* ================================================================== */
-describe('formulario de sesión', () => {
+describe('formulario de sesión · RF-REG-008', () => {
   it('permite registrar la sesión completa y confirma en voz activa · RF-REG-001', async () => {
     const usuario = userEvent.setup();
     const { container: c } = montar();

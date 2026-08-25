@@ -239,7 +239,7 @@ describe('protocolos · RF-REN-004', () => {
 });
 
 /* ================================================================== */
-describe('pantalla de rendimiento', () => {
+describe('pantalla de rendimiento · RF-REN-006, RF-REN-010, RF-REN-011 y RF-REN-012', () => {
   it('el ACWR muestra sus limitaciones en la propia interfaz', async () => {
     const usuario = userEvent.setup();
     const { container: c } = montar();

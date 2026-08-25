@@ -24,6 +24,11 @@ export const SUJETO_VIA_RIESGO = 'atl-003';
 const FUENTE = (nombre: string) =>
   `${PENDIENTE} · ${nombre}: confirmar versión validada en español de Chile y sus puntos de corte`;
 
+/**
+ * RF-PSI-001 · cribado con herramientas validadas: SMHAT-1, PHQ-9, GAD-7, ABQ,
+ * RESTQ-Sport, POMS y escalas de sueno, cada una con su instrumento, su version
+ * y sus puntos de corte con fuente declarada.
+ */
 export const INSTRUMENTOS: Instrumento[] = [
   {
     id: 'smhat-1',

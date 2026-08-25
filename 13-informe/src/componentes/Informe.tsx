@@ -249,6 +249,8 @@ export function PaginaInforme() {
                     titularId: sujetoId ?? '',
                     actorId: `usuario-${rolActivo}`,
                     actorRol: rolActivo,
+                    // RF-INF-009 · cada exportacion queda en el registro de
+                    // auditoria del titular, con lo que salio y lo que no.
                     tipo: 'exportacion',
                     detalle: t(
                       'informe para {d} · {n} secciones · {o} dominios declarados como ausentes',

@@ -151,7 +151,7 @@ describe('BIVA · RF-CMP-002', () => {
 });
 
 /* ================================================================== */
-describe('pantalla de composición', () => {
+describe('pantalla de composición · RF-CMP-001, RF-CMP-003 y RF-CMP-008', () => {
   it('presenta las tres series de método por separado · RF-CMP-007', async () => {
     const { container: c } = montar();
     await waitFor(() => {

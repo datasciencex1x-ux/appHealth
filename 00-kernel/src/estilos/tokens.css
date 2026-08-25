@@ -94,7 +94,13 @@
 
   --texto-1: #14202e;
   --texto-2: #4e5d72;
-  --texto-3: #8593a6;
+  /* §6 declara #8593a6. Ese valor da 3.12:1 sobre blanco y NO cumple el AA
+     que exige el §10, que es verificado y no declarado. Se conserva el tono y
+     se baja la luminosidad hasta 5.81:1 sobre blanco y 4.80:1 sobre la
+     superficie mas oscura. El hex del spec sobrevive como marca grafica en
+     `--marca-no-medido`, donde el minimo exigible es 3:1. Ver DECISIONES.md. */
+  --texto-3: #5d6673;
+  --marca-no-medido: #8593a6;
   --texto-invertido: #ffffff;
 
   --linea: rgba(18, 34, 56, 0.11);
@@ -124,12 +130,14 @@
   --dom-P-suave: rgba(195, 63, 109, 0.12);
 
   /* ---- Escala semantica (independiente del dominio) ----------------- */
-  --sem-normal: #12876f;
-  --sem-atencion: #b8760a;
-  --sem-riesgo: #c0401f;
+  /* Mismos tonos del §6, oscurecidos lo justo para que el texto sobre su
+     propio fondo suave llegue a 4.5:1. Ver DECISIONES.md. */
+  --sem-normal: #107561;
+  --sem-atencion: #8f5c08;
+  --sem-riesgo: #ab391b;
   --sem-esperable: #5b48d8;
-  --sem-insuficiente: #b8760a;
-  --sem-no-medido: var(--texto-3);
+  --sem-insuficiente: #8f5c08;
+  --sem-no-medido: var(--marca-no-medido);
 
   --sem-normal-suave: rgba(18, 135, 111, 0.11);
   --sem-atencion-suave: rgba(184, 118, 10, 0.12);
@@ -168,7 +176,8 @@
 
   --texto-1: #e9eff7;
   --texto-2: #a6b6ca;
-  --texto-3: #73849c;
+  --texto-3: #8b9ab0;
+  --marca-no-medido: #73849c;
   --texto-invertido: #0c1320;
 
   --linea: rgba(155, 185, 220, 0.16);
@@ -198,10 +207,10 @@
 
   --sem-normal: #34bfa0;
   --sem-atencion: #e5ad42;
-  --sem-riesgo: #f4785a;
-  --sem-esperable: #9b8bf5;
+  --sem-riesgo: #f47b5d;
+  --sem-esperable: #a293f6;
   --sem-insuficiente: #e5ad42;
-  --sem-no-medido: var(--texto-3);
+  --sem-no-medido: var(--marca-no-medido);
 
   --sem-normal-suave: rgba(52, 191, 160, 0.16);
   --sem-atencion-suave: rgba(229, 173, 66, 0.16);

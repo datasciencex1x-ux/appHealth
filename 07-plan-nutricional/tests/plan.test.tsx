@@ -235,7 +235,7 @@ describe('adherencia · RF-NUT-019 y RF-NUT-020', () => {
 });
 
 /* ================================================================== */
-describe('pantalla del plan', () => {
+describe('pantalla del plan · RF-NUT-002, RF-NUT-012, RF-NUT-013, RF-NUT-017 y RF-NUT-021', () => {
   it('el aviso de que el GET no es un objetivo es permanente', async () => {
     const { container: c } = montar();
     await waitFor(() => {

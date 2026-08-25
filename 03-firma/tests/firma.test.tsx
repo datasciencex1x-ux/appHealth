@@ -61,7 +61,7 @@ const medicion = (fecha: string, valor: number | null, extra: Partial<Medicion> 
   ...extra,
 });
 
-describe('agregación semanal · §2.3', () => {
+describe('agregación semanal · §2.3 · RF-FIR-007 y RF-FIR-010', () => {
   it('suma solo los días medidos y declara cuántos son', () => {
     const semanas = agregarPorSemana([
       medicion('2026-08-17', 300),

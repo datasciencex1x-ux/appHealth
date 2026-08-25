@@ -33,7 +33,7 @@
   max-width: 78ch;
 }
 
-/* Densidad alta REAL: retícula mínima, sin cebra decorativa */
+/* RF-TRI-008 · densidad alta REAL: retícula mínima, sin cebra decorativa */
 .tabla { width: 100%; border-collapse: collapse; font-size: var(--texto-sm); }
 .tabla caption {
   caption-side: top;

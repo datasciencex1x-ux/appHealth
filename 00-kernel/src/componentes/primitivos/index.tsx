@@ -519,8 +519,30 @@ export function ListaDatos({ items }: { items: readonly { termino: ReactNode; va
 
 /* ============================= Tabla ============================= */
 
-export function EnvoltorioTabla({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={[css.envoltorioTabla, className].filter(Boolean).join(' ')}>{children}</div>;
+/**
+ * Envoltorio con desplazamiento horizontal. Es enfocable: una region que se
+ * desplaza y no se alcanza con el teclado deja fuera a quien no usa raton
+ * (WCAG 2.1.1). El `<caption>` de la tabla la nombra.
+ */
+export function EnvoltorioTabla({
+  children,
+  className,
+  etiqueta,
+}: {
+  children: ReactNode;
+  className?: string;
+  etiqueta?: string;
+}) {
+  return (
+    <div
+      className={[css.envoltorioTabla, className].filter(Boolean).join(' ')}
+      tabIndex={0}
+      role="group"
+      aria-label={etiqueta ?? t('Tabla de datos, desplazable en horizontal')}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function Tabla({ children, className }: { children: ReactNode; className?: string }) {

@@ -35,7 +35,7 @@ const punto = (t: string, valor: number | null): PuntoSerie => ({
   interpolado: false,
 });
 
-describe('construirSerie · RF-KRN-009, §2.2, §2.3', () => {
+describe('construirSerie · RF-KRN-009, RF-CMP-009, §2.2, §2.3', () => {
   it('emite un hueco explícito por cada fecha sin medición', () => {
     const { serie } = construirSerie([medicion('2026-01-01', 42), medicion('2026-01-04', 51)], {
       fechas: ['2026-01-01', '2026-01-02', '2026-01-03', '2026-01-04'],

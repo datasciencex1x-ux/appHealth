@@ -26,6 +26,7 @@ import css from './Plan.module.css';
  * 07 · b · Plan semanal (RF-NUT-006 a RF-NUT-012).
  *
  * Dos rutas de asignacion, ambas obligatorias:
+ * RF-NUT-007 · dos rutas equivalentes para asignar:
  *   1. arrastrar y soltar desde el catalogo;
  *   2. seleccionar la celda destino y pulsar el platillo.
  * La segunda es la alternativa accesible por teclado, y no es un aniadido:

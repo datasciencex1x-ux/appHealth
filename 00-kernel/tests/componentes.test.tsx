@@ -40,7 +40,7 @@ const medicion = (valor: number | null, extra: Partial<Medicion> = {}): Medicion
 });
 
 /* ================================================================== */
-describe('Glifo · RF-KRN-002', () => {
+describe('Glifo · RF-KRN-002 y RF-KRN-016', () => {
   it('es SVG con etiqueta textual, no una fuente de iconos', () => {
     render(<Glifo estado="riesgo" />);
     const g = screen.getByRole('img', { name: /riesgo/i });

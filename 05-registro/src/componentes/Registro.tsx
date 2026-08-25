@@ -224,6 +224,8 @@ export function PaginaRegistro() {
         </RegionDato>
       )}
 
+      {/* RF-REG-008 · confirmacion en voz activa; los errores explican que pasa
+          y como se arregla, junto al campo que lo causa. */}
       {guardado && (
         <div className={css.confirmacion} role="status" data-componente="confirmacion">
           <span className={css.tituloConfirmacion}>
@@ -254,6 +256,8 @@ export function PaginaRegistro() {
       {!guardado && modo === 'sesion' && (
         <form
           className={css.pagina}
+          /* RF-REG-001 · sRPE, duracion, bienestar, sueno y dolor con su
+             localizacion. El e2e mide que se completa en menos de 60 s. */
           data-componente="formulario-sesion"
           onSubmit={(e) => {
             e.preventDefault();

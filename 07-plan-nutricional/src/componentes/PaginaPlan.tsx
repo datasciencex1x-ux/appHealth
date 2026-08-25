@@ -188,6 +188,8 @@ export function PaginaPlan() {
         )}
       />
 
+      {/* RF-NUT-021 · en movil, comidas del dia marcables y pauta de hidratacion;
+          con la salvaguarda activa, ningun objetivo numerico a la vista. */}
       {salvaguardaActiva && (
         <p className={css.avisoGet} role="status" data-componente="salvaguarda-plan">
           <Glifo dominio="P" tamano={13} decorativo />

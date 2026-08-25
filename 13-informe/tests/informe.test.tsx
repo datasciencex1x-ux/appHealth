@@ -171,7 +171,7 @@ describe('RF-INF-003 · ninguna sección se sostiene en fuentes no trazables', (
 });
 
 /* ================================================================== */
-describe('RF-INF-004 · figuras exportables', () => {
+describe('RF-INF-004 y RF-INF-008 · figuras exportables con su tabla anexa', () => {
   it('el informe exige 600 ppp y no lo deja configurar', () => {
     expect(PPP_INFORME).toBe(600);
   });

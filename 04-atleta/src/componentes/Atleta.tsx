@@ -26,7 +26,7 @@ import css from './Atleta.module.css';
  *
  * Movil primero, baja densidad, una sola columna. Lo que toca hoy y nada mas.
  *
- * ANTI-REQUISITOS respetados: sin rachas, sin insignias, sin felicitaciones
+ * RF-ATL-009 y ANTI-REQUISITOS respetados: sin rachas, sin insignias, sin felicitaciones
  * por buen animo, sin emojis de humor y sin ninguna puntuacion compuesta que
  * resuma a la persona en un numero.
  */

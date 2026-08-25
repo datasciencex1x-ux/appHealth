@@ -157,7 +157,7 @@ describe('Shell · cabecera de sujeto · RF-SHL-003 y RF-SHL-004', () => {
   });
 });
 
-describe('Shell · bandas persistentes', () => {
+describe('Shell · bandas persistentes · RF-SHL-009', () => {
   it('el aviso de producto de apoyo a la decisión no puede descartarse · RF-SHL-008', async () => {
     montar();
     expect(await screen.findByText(/No es un dispositivo diagnóstico/)).toBeInTheDocument();

@@ -44,6 +44,11 @@ import css from './Triaje.module.css';
  * muestra sin su desglose completo.
  */
 
+/**
+ * RF-TRI-002 · glifo de dominio + glifo semantico en cada celda, nunca solo
+ * color. RF-TRI-004 · sin medicion reciente, `caducado` con la antiguedad en la
+ * propia celda; sin dato, `no_medido` tramado.
+ */
 function CeldaDominioVista({ celda }: { celda: CeldaDominio }) {
   const fecha = useCursorTemporal((s) => s.fecha);
 
@@ -124,6 +129,8 @@ export function PaginaTriaje() {
   const [error, setError] = useState<string | null>(null);
   const [clave, setClave] = useState<ClaveOrden>('necesidad');
   const [abierta, setAbierta] = useState<string | null>(null);
+  // RF-TRI-006 · filtros por categoria, posicion, alerta activa y antiguedad,
+  // con el conteo de la seleccion siempre a la vista.
   const [filtroCategoria, setFiltroCategoria] = useState('');
   const [filtroPosicion, setFiltroPosicion] = useState('');
   const [soloAlerta, setSoloAlerta] = useState(false);
@@ -199,6 +206,7 @@ export function PaginaTriaje() {
     navegar(`/firma?sujeto=${f.sujeto.id}`);
   };
 
+  /** RF-TRI-010 · exportacion CSV con procedencia y metodo por columna. */
   const exportar = () => {
     descargarCsv(
       `ah-triaje-${soloDia(fecha)}`,

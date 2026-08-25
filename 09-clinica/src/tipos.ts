@@ -2,6 +2,7 @@ import type { Dominio } from '@ah/kernel';
 
 export type Dictamen = 'apto' | 'apto_con_condiciones' | 'no_apto';
 
+/** RF-CLI-001 · anamnesis, exploracion, ECG, ecocardiografia y espirometria. */
 export interface ReconocimientoPreparticipacion {
   id: string;
   sujetoId: string;

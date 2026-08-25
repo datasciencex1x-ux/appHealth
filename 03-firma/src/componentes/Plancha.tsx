@@ -217,6 +217,8 @@ export function PaginaFirma() {
   }, [cargaDiaria.estado, serieCarga]);
 
   /* ---- Vinculos de evidencia -------------------------------------- */
+  // RF-FIR-005 · los vinculos se conmutan y cada extremo navega al dato
+  // original, con la fecha ya fijada en la ruta.
   const vinculos = useMemo<VinculoEvidencia[]>(() => {
     const senales: SenalNotable[] = [];
     const umbralEa = UMBRAL_DISPONIBILIDAD_ENERGETICA.valor;
@@ -457,6 +459,8 @@ export function PaginaFirma() {
       const p = puntos?.find((x) => x.t === f);
       if (!p) return '—';
       if (p.medicion === null) return t('estado.no_medido');
+      // RF-FIR-007 · un dia sin carga externa medible es ausencia declarada,
+      // nunca un cero ni un hueco anonimo.
       if (p.medicion.ausenciaDeclarada) return t('med.ausencia');
       return p.medicion.valor === null ? t('estado.no_medido') : num(p.medicion.valor);
     };
@@ -526,6 +530,8 @@ export function PaginaFirma() {
         <div className={css.plancha} data-plancha="carga" data-dominio="R">
           {estadoCarga === 'completo' ? (
             <Grafico
+              /* RF-FIR-008 · la pregunta en lenguaje natural ES el titulo de la
+                 plancha, y el metodo y el instrumento van a la vista. */
               pregunta={t('¿Cuánta carga externa acumuló cada semana?')}
               preguntaEn="How much external load was accumulated each week?"
               unidad="ua"
@@ -567,6 +573,8 @@ export function PaginaFirma() {
                   <EjeTiempo soloLinea />
                   <SerieBarras puntos={serieCarga.puntos} variableColor="--dom-R" anchoEnDias={5} />
                   <MarcaTramada huecos={huecos(serieCarga.puntos)} etiquetar={false} />
+                  {/* RF-FIR-002 · el cursor se arrastra y se clica, y su valor ES el
+                      estado global del kernel: no hay copia local que sincronizar. */}
                   <CursorGrafico fecha={fecha} onFecha={setFecha} />
                 </>
               )}
