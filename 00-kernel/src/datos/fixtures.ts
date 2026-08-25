@@ -445,6 +445,67 @@ function generarMediciones(s: SemillaSujeto): Medicion[] {
     m.push(medir(baseSum6, conHora(dia, '08:00'), Number(Math.max(22, sum6).toFixed(1)), { incertidumbre: { etm: 1.9, fuenteEtm: 'ETM intraevaluador ISAK nivel 3, suma de 6 pliegues' } }));
   }
 
+  /* -------- C · antropometria ISAK ampliada y somatotipo ---------- */
+  // Perfil restringido: se registran talla, pliegues, dos perimetros y dos
+  // diametros. Kerr-Ross exige 25 medidas: la fixture deja el resto SIN medir
+  // a proposito, para que el modulo tenga que declarar que no puede calcular.
+  const isak = (variable: string, unidad: string): Base => ({
+    sujetoId: s.id,
+    dominio: 'C',
+    variable,
+    unidad,
+    metodo: METODOS.isakRestringido,
+    instrumentoId: 'cineantropometria-isak',
+    origen: 'manual',
+    autorId: 'nut-001',
+  });
+  const baseTalla = isak('talla', 'cm');
+  const baseEndo = isak('endomorfia', 'puntos');
+  const baseMeso = isak('mesomorfia', 'puntos');
+  const baseEcto = isak('ectomorfia', 'puntos');
+  const basePerimetroBrazo = isak('perimetro_brazo_flexionado', 'cm');
+  const basePerimetroPantorrilla = isak('perimetro_pantorrilla', 'cm');
+  const baseDiametroHumeral = isak('diametro_humeral', 'cm');
+  const baseDiametroFemoral = isak('diametro_femoral', 'cm');
+
+  const endo0 = s.sexo === 'femenino' ? 3.4 : 2.4;
+  const meso0 = s.deporte === 'Rugby' ? 6.2 : s.deporte === 'Natación' ? 4.6 : 4.1;
+  const ecto0 = s.deporte === 'Rugby' ? 1.2 : s.deporte === 'Atletismo' ? 3.4 : 2.6;
+
+  for (let i = DIAS_HISTORIA - 1; i >= 0; i -= 42) {
+    const dia = sumarDias(HOY_DEMO, -i);
+    const avance = DIAS_HISTORIA - i;
+    m.push(medir(baseTalla, conHora(dia, '08:00'), Number((s.talla + d.normal(0, 0.25)).toFixed(1)), {
+      incertidumbre: { etm: 0.2, fuenteEtm: 'ETM intraevaluador ISAK nivel 3, estatura' },
+    }));
+    const endo = Math.max(1, endo0 + (s.salvaguarda ? -0.0009 * avance : 0) + d.normal(0, 0.18));
+    const meso = Math.max(1, meso0 + d.normal(0, 0.16));
+    const ecto = Math.max(0.5, ecto0 + (s.salvaguarda ? 0.0008 * avance : 0) + d.normal(0, 0.15));
+    m.push(medir(baseEndo, conHora(dia, '08:00'), Number(endo.toFixed(2)), { incertidumbre: { etm: 0.21, fuenteEtm: 'ETM del evaluador en endomorfia' } }));
+    m.push(medir(baseMeso, conHora(dia, '08:00'), Number(meso.toFixed(2)), { incertidumbre: { etm: 0.18, fuenteEtm: 'ETM del evaluador en mesomorfia' } }));
+    m.push(medir(baseEcto, conHora(dia, '08:00'), Number(ecto.toFixed(2)), { incertidumbre: { etm: 0.16, fuenteEtm: 'ETM del evaluador en ectomorfia' } }));
+    m.push(medir(basePerimetroBrazo, conHora(dia, '08:00'), Number(d.normal(s.sexo === 'femenino' ? 29.4 : 34.8, 0.6).toFixed(1)), { incertidumbre: { etm: 0.3, fuenteEtm: 'ETM intraevaluador ISAK nivel 3' } }));
+    m.push(medir(basePerimetroPantorrilla, conHora(dia, '08:00'), Number(d.normal(s.sexo === 'femenino' ? 35.1 : 38.4, 0.7).toFixed(1)), { incertidumbre: { etm: 0.3, fuenteEtm: 'ETM intraevaluador ISAK nivel 3' } }));
+    m.push(medir(baseDiametroHumeral, conHora(dia, '08:00'), Number(d.normal(s.sexo === 'femenino' ? 6.3 : 7.1, 0.12).toFixed(2)), { incertidumbre: { etm: 0.08, fuenteEtm: 'ETM intraevaluador ISAK nivel 3' } }));
+    m.push(medir(baseDiametroFemoral, conHora(dia, '08:00'), Number(d.normal(s.sexo === 'femenino' ? 9.1 : 9.8, 0.14).toFixed(2)), { incertidumbre: { etm: 0.08, fuenteEtm: 'ETM intraevaluador ISAK nivel 3' } }));
+  }
+
+  /* -------- C · vector BIVA y Z-score de DMO ---------------------- */
+  const baseRh: Base = { sujetoId: s.id, dominio: 'C', variable: 'r_h', unidad: 'ohm/m', metodo: METODOS.bia, instrumentoId: 'inbody-770' };
+  const baseXcH: Base = { sujetoId: s.id, dominio: 'C', variable: 'xc_h', unidad: 'ohm/m', metodo: METODOS.bia, instrumentoId: 'inbody-770' };
+  const rh0 = s.sexo === 'femenino' ? 330 : 268;
+  const xc0 = s.sexo === 'femenino' ? 34 : 31;
+  for (let i = DIAS_HISTORIA - 1; i >= 0; i -= 31) {
+    const dia = sumarDias(HOY_DEMO, -i);
+    m.push(medir(baseRh, conHora(dia, '08:05'), Number(d.normal(rh0 + (s.salvaguarda ? 0.012 * (DIAS_HISTORIA - i) : 0), 12).toFixed(1)), { incertidumbre: { cvPorcentual: 1.8 } }));
+    m.push(medir(baseXcH, conHora(dia, '08:05'), Number(d.normal(xc0, 1.6).toFixed(1)), { incertidumbre: { cvPorcentual: 2.4 } }));
+  }
+  const baseZDmo: Base = { sujetoId: s.id, dominio: 'C', variable: 'dmo_zscore', unidad: 'Z', metodo: METODOS.dxa, instrumentoId: 'hologic-horizon-a' };
+  for (let i = DIAS_HISTORIA - 1; i >= 0; i -= 152) {
+    const dia = sumarDias(HOY_DEMO, -i);
+    m.push(medir(baseZDmo, conHora(dia, '09:20'), Number(d.normal(s.salvaguarda ? -1.1 : 0.7, 0.3).toFixed(2)), { incertidumbre: { etm: 0.15, fuenteEtm: 'precisión in vivo del densitómetro' } }));
+  }
+
   /* ---------------- C · disponibilidad energetica ---------------- */
   const baseEa: Base = {
     sujetoId: s.id,

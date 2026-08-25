@@ -195,6 +195,17 @@ export {
 } from './hooks/usePreferencias';
 
 export { almacenSujeto, useSujeto, type EstadoSujeto } from './hooks/useSujeto';
+export {
+  enFecha,
+  ultimaConValor,
+  useMediciones,
+  useSerie,
+  vigenteEn,
+  type EstadoDatoResuelto,
+  type ParamsSerie,
+  type ResultadoMediciones,
+  type ResultadoSerie,
+} from './hooks/useDatos';
 export { useAncho } from './hooks/useAncho';
 export {
   navegar,
@@ -222,12 +233,15 @@ export {
 export * from './componentes/primitivos';
 
 /* ---- Grafico ------------------------------------------------------ */
-export { Grafico, type ColumnaFigura, type PropsGrafico, type TablaFigura } from './componentes/grafico/Grafico';
+export { Grafico, type PropsGrafico } from './componentes/grafico/Grafico';
+export { MarcoFigura, type ColumnaFigura, type PropsMarcoFigura, type TablaFigura } from './componentes/grafico/MarcoFigura';
+export { GraficoXY, useGraficoXY, type GeometriaXY, type PropsGraficoXY } from './componentes/grafico/GraficoXY';
 export { crearGeometria, MARGEN_DEFECTO, type Geometria, type Margen } from './componentes/grafico/escalas';
 export { CtxEjeCompartido, useEjeCompartido, useGrafico, type ContextoEjeCompartido } from './componentes/grafico/contexto';
 export {
   BandaIC,
   BandaReferenciaIndividual,
+  BarrasIC,
   CursorGrafico,
   EjeTiempo,
   EjeValor,
@@ -243,6 +257,7 @@ export {
   descargarCsv,
   descargarPng,
   descargarSvg,
+  prepararSvgCompuesto,
   prepararSvgExportable,
   resolverVariables,
   serializarSvg,

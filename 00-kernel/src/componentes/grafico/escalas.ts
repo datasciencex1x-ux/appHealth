@@ -100,9 +100,21 @@ function calcularMarcasX(
   return [...salida];
 }
 
+/**
+ * Marcas del eje de valor. Se filtran al dominio REAL del eje: una marca fuera
+ * del trazado se dibujaria encima de la cabecera de la figura, y una etiqueta
+ * numerica flotando sobre un titulo es exactamente el tipo de solapamiento que
+ * §7.3 prohibe.
+ */
 function calcularMarcasY(dominio: [number, number], altoTrazado: number): { v: number }[] {
   const n = Math.max(2, Math.min(6, Math.floor(altoTrazado / 34)));
-  return scaleLinear().domain(dominio).nice(n).ticks(n).map((v) => ({ v }));
+  const [min, max] = dominio;
+  const epsilon = (max - min) * 1e-9;
+  return scaleLinear()
+    .domain(dominio)
+    .ticks(n)
+    .filter((v) => v >= min - epsilon && v <= max + epsilon)
+    .map((v) => ({ v }));
 }
 
 export interface OpcionesGeometria {

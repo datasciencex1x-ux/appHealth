@@ -1,0 +1,106 @@
+.pagina { display: flex; flex-direction: column; gap: var(--e5); max-width: 1240px; }
+
+.pila {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e4);
+  padding: var(--e5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-contenedor);
+  background: var(--superficie-0);
+}
+
+.plancha { position: relative; z-index: 1; background: transparent; }
+.plancha[data-dominio='C'] { border-left: 2px solid var(--dom-C); padding-left: var(--e3); }
+.plancha[data-dominio='R'] { border-left: 2px solid var(--dom-R); padding-left: var(--e3); }
+.plancha[data-dominio='K'] { border-left: 2px solid var(--dom-K); padding-left: var(--e3); }
+.plancha[data-dominio='P'] { border-left: 2px solid var(--dom-P); padding-left: var(--e3); }
+
+/* Capa de vinculos: decorativa. Se pinta DEBAJO del contenido y despues del
+   trazo clinico, y no intercepta el puntero. Ningun vinculo puede tapar una
+   cifra ni un titulo: la decoracion cede siempre ante el dato. RF-FIR-012. */
+.capaVinculos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.vinculo {
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 3;
+  opacity: 0.9;
+}
+.nodoVinculo { fill: var(--acento); stroke: var(--superficie-0); stroke-width: 1.4; }
+
+.lectura {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--e4);
+  padding: var(--e5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-contenedor);
+  background: var(--superficie-1);
+}
+.lecturaCelda { display: flex; flex-direction: column; gap: var(--e2); min-width: 0; }
+.lecturaTitulo {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  letter-spacing: var(--interletra-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.barraCursor {
+  display: flex;
+  align-items: center;
+  gap: var(--e4);
+  flex-wrap: wrap;
+  padding: var(--e3) var(--e4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: var(--superficie-1);
+}
+.fechaCursor {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-fuerte);
+  color: var(--texto-1);
+}
+
+.listaVinculos { display: flex; flex-direction: column; gap: var(--e3); }
+.vinculoFila {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  flex-wrap: wrap;
+  padding: var(--e3);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--acento);
+  border-radius: var(--radio-control);
+  background: var(--superficie-1);
+  font-size: var(--texto-xs);
+  color: var(--texto-1);
+}
+.advertenciaVinculo {
+  font-size: var(--texto-2xs);
+  color: var(--texto-3);
+  font-style: italic;
+  max-width: var(--ancho-max-lectura);
+}
+
+.bandaPsico { display: block; }
+.etiquetaPsico {
+  font-family: var(--fuente-datos);
+  font-size: 9.5px;
+  fill: var(--texto-2);
+}
+
+/* La tabla conjunta puede tener cientos de filas: se desplaza dentro de si
+   misma en lugar de estirar la pagina. */
+.tablaConjunta { max-height: 440px; overflow: auto; }

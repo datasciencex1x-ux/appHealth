@@ -158,6 +158,101 @@ export function prepararSvgExportable(
   return salida;
 }
 
+/**
+ * Compone varias figuras alineadas en una sola, conservando su alineacion
+ * horizontal. Es lo que exige una vista de planchas apiladas sobre un unico
+ * eje temporal (RF-FIR-010).
+ */
+export function prepararSvgCompuesto(
+  origenes: readonly SVGSVGElement[],
+  o: OpcionesExportacion & { subtitulos?: string[] },
+): SVGSVGElement {
+  const NS = 'http://www.w3.org/2000/svg';
+  const doc = document;
+  const preparados = origenes.map((s) => {
+    const clon = s.cloneNode(true) as SVGSVGElement;
+    clon.querySelectorAll<SVGElement>('[data-fig-en]').forEach((n) => {
+      const en = n.getAttribute('data-fig-en');
+      if (en !== null) n.textContent = en;
+    });
+    clon.querySelectorAll('[data-solo-pantalla="true"]').forEach((n) => n.remove());
+    return clon;
+  });
+
+  const ancho = Math.max(...preparados.map((s) => Number(s.getAttribute('width') ?? 640)));
+  const altos = preparados.map((s) => Number(s.getAttribute('height') ?? 200));
+  const separacionSubtitulo = 15;
+  const altoCuerpo = altos.reduce((a, b) => a + b, 0) + preparados.length * separacionSubtitulo;
+  const lineasPie = o.pie ?? [];
+  const alto = ALTO_TITULO + altoCuerpo + lineasPie.length * ALTO_LINEA_PIE + 28;
+
+  const salida = doc.createElementNS(NS, 'svg') as SVGSVGElement;
+  salida.setAttribute('xmlns', NS);
+  salida.setAttribute('width', String(ancho));
+  salida.setAttribute('height', String(alto));
+  salida.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
+  salida.setAttribute('font-family', 'IBM Plex Mono, monospace');
+
+  const fondo = doc.createElementNS(NS, 'rect');
+  fondo.setAttribute('width', String(ancho));
+  fondo.setAttribute('height', String(alto));
+  fondo.setAttribute('fill', '#ffffff');
+  salida.appendChild(fondo);
+
+  const titulo = doc.createElementNS(NS, 'text');
+  titulo.setAttribute('x', '8');
+  titulo.setAttribute('y', '17');
+  titulo.setAttribute('font-size', '13');
+  titulo.setAttribute('font-weight', '600');
+  titulo.setAttribute('fill', '#14202e');
+  titulo.setAttribute('font-family', 'Space Grotesk, sans-serif');
+  titulo.textContent = o.titulo;
+  salida.appendChild(titulo);
+
+  let y = ALTO_TITULO;
+  preparados.forEach((svg, i) => {
+    const sub = o.subtitulos?.[i];
+    if (sub) {
+      const st = doc.createElementNS(NS, 'text');
+      st.setAttribute('x', '8');
+      st.setAttribute('y', String(y + 10));
+      st.setAttribute('font-size', '10');
+      st.setAttribute('font-weight', '600');
+      st.setAttribute('fill', '#4e5d72');
+      st.textContent = sub;
+      salida.appendChild(st);
+    }
+    y += separacionSubtitulo;
+    const g = doc.createElementNS(NS, 'g');
+    g.setAttribute('transform', `translate(0, ${y})`);
+    while (svg.firstChild) g.appendChild(svg.firstChild);
+    salida.appendChild(g);
+    y += altos[i] ?? 0;
+  });
+
+  y += 16;
+  for (const linea of lineasPie) {
+    const pt = doc.createElementNS(NS, 'text');
+    pt.setAttribute('x', '8');
+    pt.setAttribute('y', String(y));
+    pt.setAttribute('font-size', '9.5');
+    pt.setAttribute('fill', '#4e5d72');
+    pt.textContent = linea;
+    salida.appendChild(pt);
+    y += ALTO_LINEA_PIE;
+  }
+  const marca = doc.createElementNS(NS, 'text');
+  marca.setAttribute('x', '8');
+  marca.setAttribute('y', String(y));
+  marca.setAttribute('font-size', '9.5');
+  marca.setAttribute('fill', '#8593a6');
+  marca.textContent =
+    'Synthetic demonstration data · Decision-support product. Not a diagnostic device.';
+  salida.appendChild(marca);
+
+  return salida;
+}
+
 export function serializarSvg(svg: SVGSVGElement): string {
   const bruto = new XMLSerializer().serializeToString(svg);
   return resolverVariables(bruto);

@@ -52,7 +52,9 @@ export interface SolicitudAcceso {
 let contadorSolicitud = 0;
 
 export const almacenPermisos = create<EstadoPermisos>((set, get) => ({
-  rolActivo: 'entrenador',
+  // El medico es el rol con acceso mas transversal: es el que hace visible la
+  // vista integrada completa, con el carril psicologico DECLARADO como bloqueado.
+  rolActivo: 'medico',
   titularId: '',
   permisos: [],
   solicitudes: [],

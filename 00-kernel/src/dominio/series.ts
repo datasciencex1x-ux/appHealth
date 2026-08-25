@@ -1,6 +1,6 @@
 import type { Medicion, PuntoSerie, Serie } from '../tipos';
 import { claveMetodo } from '../tipos';
-import { soloDia } from './fechas';
+import { inicioSemana, soloDia } from './fechas';
 
 /**
  * Construccion segura de series.
@@ -24,6 +24,14 @@ export interface OpcionesSerie {
   pregunta: string;
   /** Mediciones de baja confianza: visibles aparte, nunca dentro del trazo. */
   incluirBajaConfianza?: false;
+  /**
+   * Cuando la rejilla es semanal, la medicion se adscribe al lunes de su
+   * semana. Sin esto una medicion del martes no encontraria su casilla y se
+   * emitiria como hueco: un dato existente presentado como ausencia.
+   */
+  agrupacion?: 'dia' | 'semana';
+  /** Como se combinan varias mediciones dentro de la misma casilla. */
+  combinar?: 'ultima' | 'suma';
 }
 
 export function construirSerie(
@@ -40,18 +48,27 @@ export function construirSerie(
   const bajaConfianza = mediciones.filter((m) => m.confianza === 'baja');
   const longitudinales = mediciones.filter((m) => m.confianza === 'alta');
 
-  const porDia = new Map<string, Medicion>();
+  const casilla = (iso: string): string =>
+    opciones.agrupacion === 'semana' ? inicioSemana(soloDia(iso)) : soloDia(iso);
+
+  const porCasilla = new Map<string, Medicion>();
   for (const m of longitudinales) {
-    const dia = soloDia(m.fechaMedicion);
-    const previa = porDia.get(dia);
+    const clave = casilla(m.fechaMedicion);
+    const previa = porCasilla.get(clave);
+    if (previa && opciones.combinar === 'suma') {
+      if (previa.valor !== null && m.valor !== null) {
+        porCasilla.set(clave, { ...previa, valor: previa.valor + m.valor });
+        continue;
+      }
+    }
     // Una enmienda sustituye a la medicion enmendada en la vista, pero la
     // original permanece consultable via `historial`.
-    if (!previa || m.fechaRegistro > previa.fechaRegistro) porDia.set(dia, m);
+    if (!previa || m.fechaRegistro > previa.fechaRegistro) porCasilla.set(clave, m);
   }
 
   const puntos: PuntoSerie[] = opciones.fechas.map((t) => ({
     t,
-    medicion: porDia.get(soloDia(t)) ?? null,
+    medicion: porCasilla.get(casilla(t)) ?? null,
     interpolado: false,
   }));
 

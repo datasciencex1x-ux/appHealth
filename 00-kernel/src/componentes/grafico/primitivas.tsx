@@ -107,9 +107,14 @@ export interface PropsEjeValor {
   decimales?: number;
   /** Dibuja la reticula horizontal. Minima: solo donde hay marca. */
   reticula?: boolean;
+  /**
+   * Repite la unidad sobre el eje. Por defecto NO: la cabecera de <Grafico> ya
+   * la declara, y repetirla sobre el trazado invita al solapamiento.
+   */
+  mostrarUnidad?: boolean;
 }
 
-export function EjeValor({ unidad, unidadEn, decimales, reticula = true }: PropsEjeValor) {
+export function EjeValor({ unidad, unidadEn, decimales, reticula = true, mostrarUnidad = false }: PropsEjeValor) {
   const { geometria: g } = useGrafico();
   return (
     <g data-primitiva="eje-valor" aria-hidden="true">
@@ -141,16 +146,18 @@ export function EjeValor({ unidad, unidadEn, decimales, reticula = true }: Props
           </Fragment>
         );
       })}
-      <text
-        className={css.tituloEje}
-        x={g.margen.izquierda - 7}
-        y={g.margen.arriba - 2}
-        textAnchor="end"
-        style={{ fill: color('--texto-2') }}
-        data-fig-en={unidadEn ?? unidad}
-      >
-        {unidadLegible(unidad)}
-      </text>
+      {mostrarUnidad && (
+        <text
+          className={css.tituloEje}
+          x={g.margen.izquierda - 7}
+          y={g.margen.arriba + 8}
+          textAnchor="end"
+          style={{ fill: color('--texto-2') }}
+          data-fig-en={unidadEn ?? unidad}
+        >
+          {unidadLegible(unidad)}
+        </text>
+      )}
     </g>
   );
 }
@@ -391,6 +398,42 @@ export function BandaIC({
   );
 }
 
+/**
+ * Intervalo de confianza como bigotes verticales. Es la forma correcta cuando
+ * la serie es dispersa: una banda entre dos puntos aislados sugiere una
+ * continuidad que no existe.
+ */
+export function BarrasIC({
+  puntos,
+  variableColor = '--texto-3',
+  ancho = 3,
+}: {
+  puntos: readonly PuntoSerie[];
+  variableColor?: string;
+  ancho?: number;
+}) {
+  const { geometria: g } = useGrafico();
+  return (
+    <g data-primitiva="barras-ic" aria-hidden="true">
+      {puntos.map((p) => {
+        const ic = p.medicion?.incertidumbre?.ic95;
+        if (!ic || p.medicion?.valor === null || p.medicion === null) return null;
+        const x = g.x(p.t);
+        const y0 = g.y(ic[0]);
+        const y1 = g.y(ic[1]);
+        if (!Number.isFinite(x) || !Number.isFinite(y0) || !Number.isFinite(y1)) return null;
+        return (
+          <g key={`ic-${p.t}`} style={{ stroke: color(variableColor), strokeWidth: 1 }}>
+            <line x1={x} y1={y0} x2={x} y2={y1} />
+            <line x1={x - ancho} y1={y0} x2={x + ancho} y2={y0} />
+            <line x1={x - ancho} y1={y1} x2={x + ancho} y2={y1} />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 /* ================================================================== */
 /* RF-KRN-009 · BandaReferenciaIndividual                              */
 /* ================================================================== */
@@ -450,13 +493,25 @@ export interface PropsMarcaTramada {
   huecos: readonly { desde: string; hasta: string; n: number }[];
   /** Etiqueta el hueco cuando es lo bastante ancho. */
   etiquetar?: boolean;
-  altura?: 'completa' | 'banda';
+  /**
+   * `auto` (por defecto) pinta el hueco a toda altura salvo cuando el hueco es
+   * la norma —series de valoracion espaciada, donde tramar todo el trazado no
+   * anade informacion y tapa los puntos—; en ese caso lo marca en banda
+   * inferior. El hueco se declara siempre; lo que se ajusta es su peso visual.
+   */
+  altura?: 'completa' | 'banda' | 'auto';
 }
 
-export function MarcaTramada({ huecos, etiquetar = true, altura = 'completa' }: PropsMarcaTramada) {
+export function MarcaTramada({ huecos, etiquetar = true, altura = 'auto' }: PropsMarcaTramada) {
   const { geometria: g } = useGrafico();
-  const y = altura === 'completa' ? g.margen.arriba : g.margen.arriba + g.altoTrazado - 12;
-  const alto = altura === 'completa' ? g.altoTrazado : 12;
+  const anchoHuecos = huecos.reduce(
+    (s, h) => s + Math.max(1.5, g.x(h.hasta) + g.anchoDia / 2 - (g.x(h.desde) - g.anchoDia / 2)),
+    0,
+  );
+  const proporcion = g.anchoTrazado > 0 ? anchoHuecos / g.anchoTrazado : 0;
+  const modo = altura === 'auto' ? (proporcion > 0.7 ? 'banda' : 'completa') : altura;
+  const y = modo === 'completa' ? g.margen.arriba : g.margen.arriba + g.altoTrazado - 12;
+  const alto = modo === 'completa' ? g.altoTrazado : 12;
 
   return (
     <g data-primitiva="marca-tramada" data-huecos={huecos.length}>
@@ -476,7 +531,7 @@ export function MarcaTramada({ huecos, etiquetar = true, altura = 'completa' }: 
               data-hueco-desde={h.desde}
               data-hueco-hasta={h.hasta}
             />
-            {etiquetar && ancho > 58 && (
+            {etiquetar && ancho > 58 && modo === 'completa' && (
               <text
                 className={css.etiquetaEje}
                 x={x0 + ancho / 2}

@@ -58,6 +58,19 @@ export function ValorMedido({
     medicion !== null &&
     estaCaducado(medicion.fechaMedicion, hoy, umbralCaducidadDias);
 
+  /**
+   * Un valor medido sin rango de referencia declarado NO se clasifica.
+   * Marcarlo como «dato insuficiente» sugeriria desconfianza sobre la
+   * medicion, cuando lo que falta es la referencia contra la que juzgarla.
+   * Se muestra sin glifo semantico y se DECLARA que falta el rango.
+   */
+  const sinReferencia =
+    estado === undefined &&
+    rango === undefined &&
+    medicion !== null &&
+    medicion.valor !== null &&
+    medicion.confianza !== 'baja';
+
   const semantico: EstadoSemantico =
     estado ??
     clasificar(medicion?.valor ?? null, rango, {
@@ -91,7 +104,7 @@ export function ValorMedido({
     }
     return (
       <span className={css.linea}>
-        <Glifo estado={semantico} tamano={tamano === 'xl' ? 14 : 11} />
+        {!sinReferencia && <Glifo estado={semantico} tamano={tamano === 'xl' ? 14 : 11} />}
         <span className={css.cifra} data-dato="valor">
           {num(medicion.valor, decimales)}
         </span>
@@ -112,7 +125,7 @@ export function ValorMedido({
       data-tamano={tamano}
       data-orientacion={orientacion}
       data-marcado={marcado ? 'true' : 'false'}
-      data-semantico={semantico}
+      data-semantico={sinReferencia ? 'sin_referencia' : semantico}
       data-componente="valor-medido"
     >
       {etiqueta && <span className={css.etiqueta}>{etiqueta}</span>}
@@ -168,6 +181,12 @@ export function ValorMedido({
             <>
               <span className={css.separador} aria-hidden="true">·</span>
               <span data-dato="enmienda">{t('med.enmienda')}</span>
+            </>
+          )}
+          {sinReferencia && medicion.valor !== null && (
+            <>
+              <span className={css.separador} aria-hidden="true">·</span>
+              <span data-dato="sin-referencia">{t('sin rango de referencia declarado')}</span>
             </>
           )}
         </span>

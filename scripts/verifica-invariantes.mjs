@@ -133,6 +133,9 @@ function textoSospechoso(bruto) {
   // Acronimos cortos en mayusculas y codigos tipo RF-KRN-001
   if (/^[A-ZÁÉÍÓÚÑ0-9·+/%,.:\-\s]{1,14}$/.test(texto) && !/[a-záéíóúñ]/.test(texto)) return false;
   if (/^[\s·×–—✕✓+\-–—|/\\().,:;%°ºª0-9]+$/.test(texto)) return false;
+  // Fragmentos de codigo que el barrido de JSX puede confundir con texto:
+  // genericos `Foo>`, plantillas, selectores y literales.
+  if (/[`$\[\]="]/.test(texto)) return false;
   return true;
 }
 
@@ -248,7 +251,8 @@ for (const ruta of TODOS) {
 
   /* --- R06 · Serie construida a mano fuera del kernel --- */
   if (!ruta.includes('00-kernel') && !test) {
-    const literalSerie = /puntos\s*:\s*\[/.test(fuente) && /metodo\s*:/.test(fuente) && /pregunta\s*:/.test(fuente);
+    // Se busca una `Serie` construida a mano, no cualquier objeto con puntos.
+    const literalSerie = /:\s*Serie\s*=|<Serie>|\bas\s+Serie\b|:\s*Serie\s*\|/.test(fuente);
     if (literalSerie && !/construirSerie/.test(fuente)) {
       anotar(
         'R06',
