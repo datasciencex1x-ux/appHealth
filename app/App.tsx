@@ -6,6 +6,8 @@ import { PaginaFirma } from '@ah/firma';
 import { PaginaComposicion } from '@ah/composicion';
 import { PaginaPlan } from '@ah/plan';
 import { PaginaTriaje } from '@ah/triaje';
+import { PaginaRendimiento } from '@ah/rendimiento';
+import { PaginaClinica } from '@ah/clinica';
 
 /**
  * Composicion de la aplicacion: la shell mas el modulo que corresponde a la
@@ -21,6 +23,8 @@ function Contenido() {
   if (camino === '/comp') return <PaginaComposicion />;
   if (camino === '/plan') return <PaginaPlan />;
   if (camino === '/triaje') return <PaginaTriaje />;
+  if (camino === '/rend') return <PaginaRendimiento />;
+  if (camino === '/clin') return <PaginaClinica />;
 
   const definicion = rutaPorCamino(camino);
   if (!definicion) {
