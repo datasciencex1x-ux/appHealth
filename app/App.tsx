@@ -12,6 +12,7 @@ import { PaginaPsicologia } from '@ah/psicologia';
 import { PaginaAtleta } from '@ah/atleta';
 import { PaginaRegistro } from '@ah/registro';
 import { PaginaDispositivos } from '@ah/dispositivos';
+import { PaginaConsentimiento } from '@ah/consentimiento';
 
 /**
  * Composicion de la aplicacion: la shell mas el modulo que corresponde a la
@@ -33,6 +34,7 @@ function Contenido() {
   if (camino === '/atleta') return <PaginaAtleta />;
   if (camino === '/registro') return <PaginaRegistro />;
   if (camino === '/disp') return <PaginaDispositivos />;
+  if (camino === '/consent') return <PaginaConsentimiento />;
 
   const definicion = rutaPorCamino(camino);
   if (!definicion) {

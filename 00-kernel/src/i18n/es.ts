@@ -172,6 +172,24 @@ export const es: Record<string, string> = {
   'hito.estudios': 'estudios',
   'hito.personal': 'personal',
 
+  /* --- Consentimiento -------------------------------------------------- */
+  'nivel.ninguno': 'nada',
+  'nivel.derivado': 'derivado',
+  'nivel.crudo': 'dato completo',
+  'aud.consulta': 'consulta',
+  'aud.exportacion': 'exportación',
+  'aud.cambio_permiso': 'cambio de permiso',
+  'aud.enmienda': 'enmienda',
+  'aud.escalado': 'escalado',
+  'aud.solicitud_acceso': 'solicitud de acceso',
+  'aud.sincronizacion': 'sincronización',
+  'aud.resolucion_conflicto': 'resolución de conflicto',
+  'aud.eliminacion': 'eliminación',
+  'sol.pendiente': 'pendiente',
+  'sol.concedida': 'concedida',
+  'sol.rechazada': 'rechazada',
+  'todos': 'todos',
+
   /* --- Dispositivos e instrumentos ------------------------------------ */
   'clase.fc': 'frecuencia cardiaca',
   'clase.nirs': 'espectroscopia de infrarrojo cercano',
