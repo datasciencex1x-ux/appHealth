@@ -98,7 +98,7 @@
   border-color: var(--sem-riesgo);
 }
 .boton[data-variante='peligro']:hover { background: var(--sem-riesgo); color: #fff; }
-.boton[data-tamano='sm'] { min-height: 32px; padding: 0 var(--e4); font-size: var(--texto-xs); }
+.boton[data-tamano='sm'] { min-height: var(--alto-control-sm); padding: 0 var(--e4); font-size: var(--texto-xs); }
 .boton[data-tamano='lg'] { min-height: 52px; padding: 0 var(--e6); font-size: var(--texto-base); }
 .boton[data-ancho='true'] { width: 100%; }
 .boton:disabled { opacity: 0.45; }

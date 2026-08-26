@@ -37,7 +37,7 @@
   background: var(--superficie-0);
   color: var(--texto-2);
   min-width: 30px;
-  min-height: 30px;
+  min-height: var(--alto-control-sm);
   border-radius: var(--radio-control-sm);
   display: inline-flex;
   align-items: center;

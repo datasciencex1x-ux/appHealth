@@ -113,6 +113,36 @@ table { border-collapse: collapse; }
   }
 }
 
+/* ------------------------------------------------------------------ *
+ * Objetivos tactiles (§10, RF-ATL-005, RF-REG-007)
+ *
+ * En un dispositivo tactil TODO control accionable mide al menos 44 px de
+ * alto. No se aplica con raton: alli manda la densidad alta del §6, que es un
+ * requisito propio (RF-TRI-008). Un dedo no tiene la precision de un cursor, y
+ * la densidad no puede pagarse con la accesibilidad de quien usa el movil.
+ * ------------------------------------------------------------------ */
+@media (pointer: coarse) {
+  button,
+  select,
+  summary,
+  [role='tab'],
+  [role='button'],
+  a[href] {
+    min-height: var(--objetivo-tactil);
+  }
+
+  /* Un enlace dentro de texto en flujo NO es un objetivo tactil: estirarlo
+     rompe el interlineado del parrafo y no gana nada. */
+  p a[href],
+  li a[href],
+  caption a[href],
+  td a[href],
+  th a[href],
+  label a[href] {
+    min-height: 0;
+  }
+}
+
 /* Impresion y exportacion: fondo blanco, tinta oscura, sin sombras (RF-INF-004) */
 @media print {
   :root { --fondo: #ffffff; }

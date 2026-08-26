@@ -48,6 +48,7 @@
 
   --alto-fila: calc(44px * var(--densidad));
   --alto-control: calc(38px * var(--densidad));
+  --alto-control-sm: 32px;
   /* Objetivo tactil minimo: NO se escala con densidad (WCAG 2.2 AA 2.5.8) */
   --objetivo-tactil: 44px;
 
@@ -240,5 +241,22 @@
     --dur-instante: 0ms;
     --dur-rapida: 0ms;
     --dur-normal: 0ms;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Objetivos tactiles (§10, RF-ATL-005, RF-REG-007)
+ *
+ * Con un dedo, el suelo es el objetivo tactil y no la densidad: se sube el
+ * alto de TODOS los controles a 44 px cuando el puntero es grueso. Con raton
+ * los valores del §6 quedan intactos, y con ellos la densidad alta que exige
+ * el RF-TRI-008. La densidad compacta sigue funcionando en escritorio.
+ * ------------------------------------------------------------------ */
+@media (pointer: coarse) {
+  :root,
+  [data-tema],
+  [data-densidad] {
+    --alto-control: var(--objetivo-tactil);
+    --alto-control-sm: var(--objetivo-tactil);
   }
 }

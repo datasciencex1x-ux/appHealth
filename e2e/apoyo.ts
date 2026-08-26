@@ -69,7 +69,14 @@ export async function irA(page: Page, ruta: string, rol?: Rol): Promise<void> {
     // Rutas sin entrada en el menu (p. ej. el banco del kernel).
     await page.goto(ruta);
   } else if (new URL(page.url()).pathname !== ruta) {
-    await page.locator(`a[data-ruta="${id}"]`).first().click();
+    // En movil la navegacion vive detras del conmutador: hay que abrirla,
+    // igual que haria una persona.
+    const enlace = page.locator(`a[data-ruta="${id}"]`).first();
+    if (!(await enlace.isVisible())) {
+      await page.getByRole('button', { name: /Navegación/ }).first().click();
+      await expect(enlace).toBeVisible();
+    }
+    await enlace.click();
   }
 
   await page.waitForFunction((r) => window.location.pathname === r, ruta);

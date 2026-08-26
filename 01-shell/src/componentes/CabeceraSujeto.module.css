@@ -59,7 +59,7 @@
   color: var(--texto-2);
   white-space: nowrap;
   text-decoration: none;
-  min-height: 30px;
+  min-height: var(--alto-control-sm);
 }
 .dominioFrescura:hover { background: var(--superficie-2); }
 .dominioFrescura[data-caducado='true'] {
@@ -100,7 +100,7 @@
   white-space: nowrap;
   background: transparent;
   cursor: pointer;
-  min-height: 30px;
+  min-height: var(--alto-control-sm);
 }
 .disponibilidad[data-estado='disponible'] { color: var(--sem-normal); border-color: var(--sem-normal); background: var(--sem-normal-suave); }
 .disponibilidad[data-estado='limitada'] { color: var(--sem-atencion); border-color: var(--sem-atencion); background: var(--sem-atencion-suave); }
