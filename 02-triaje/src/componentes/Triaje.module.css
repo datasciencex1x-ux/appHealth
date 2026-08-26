@@ -128,7 +128,7 @@
   font-size: var(--texto-2xs);
   background: transparent;
   cursor: pointer;
-  min-height: 28px;
+  min-height: var(--alto-control-sm);
   white-space: nowrap;
 }
 .semaforo[data-estado='disponible'] { color: var(--sem-normal); border-color: var(--sem-normal); background: var(--sem-normal-suave); }

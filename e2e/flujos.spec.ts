@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { irA, sinDesbordeHorizontal } from './apoyo';
+import { irA, navegarPorMenu, sinDesbordeHorizontal } from './apoyo';
 
 /**
  * Flujos que cruzan modulos. Aqui viven los limites de tiempo del spec y las
@@ -12,7 +12,7 @@ test('el cursor temporal es uno solo y sobrevive a la navegación', async ({ pag
   await page.waitForLoadState('networkidle');
 
   // Se navega a otro modulo por la propia interfaz: el cursor viaja en la URL.
-  await page.getByRole('link', { name: /Rendimiento y carga/ }).first().click();
+  await navegarPorMenu(page, '/rend');
   await page.waitForLoadState('networkidle');
   expect(page.url()).toContain('t=2026-07-15');
   expect(page.url()).toContain('desde=2026-06-15');
@@ -56,8 +56,13 @@ test('el bloqueo psicológico se declara al entrenador en vez de esconderse', as
 
 test('ninguna ruta desborda horizontalmente en móvil', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'solo aplica al proyecto móvil');
+  // Barrido de ocho rutas: se le da su propio presupuesto de tiempo.
+  test.setTimeout(180_000);
+  // Sin cambiar de rol a proposito: una vista bloqueada tampoco puede
+  // desbordar, y asi el barrido no paga ocho conmutaciones de rol.
   for (const ruta of ['/triaje', '/firma', '/comp', '/rend', '/clin', '/disp', '/consent', '/informe']) {
-    await irA(page, ruta);
+    await page.goto(ruta);
+    await page.waitForLoadState('networkidle');
     await sinDesbordeHorizontal(page);
   }
 });

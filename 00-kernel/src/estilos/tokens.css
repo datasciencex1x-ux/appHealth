@@ -48,7 +48,10 @@
 
   --alto-fila: calc(44px * var(--densidad));
   --alto-control: calc(38px * var(--densidad));
-  --alto-control-sm: 32px;
+  /* Controles secundarios: semaforo, chip de evidencia, conmutador de
+     figura y boton pequeno. Con raton mandan la densidad y el §6; con un
+     dedo, el objetivo tactil (ver el bloque de puntero grueso al final). */
+  --alto-control-sm: calc(30px * var(--densidad));
   /* Objetivo tactil minimo: NO se escala con densidad (WCAG 2.2 AA 2.5.8) */
   --objetivo-tactil: 44px;
 

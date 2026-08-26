@@ -52,6 +52,25 @@ export const ID_DE_RUTA: Record<string, string> = {
 };
 
 /**
+ * Sigue el enlace de navegacion de `ruta` sin recargar la pagina.
+ *
+ * En movil el menu vive detras del conmutador, asi que se abre primero: es lo
+ * que haria una persona, y es la unica forma de que el recorrido de prueba se
+ * parezca al real.
+ */
+export async function navegarPorMenu(page: Page, ruta: string): Promise<void> {
+  const id = ID_DE_RUTA[ruta];
+  if (id === undefined) throw new Error(`la ruta ${ruta} no tiene entrada en el menú`);
+  const enlace = page.locator(`a[data-ruta="${id}"]`).first();
+  if (!(await enlace.isVisible())) {
+    await page.getByRole('button', { name: /Navegación/ }).first().click();
+    await expect(enlace).toBeVisible();
+  }
+  await enlace.click();
+  await page.waitForFunction((r) => window.location.pathname === r, ruta);
+}
+
+/**
  * Navega a `ruta` con el rol que la hace visible.
  *
  * El rol activo vive en memoria: una recarga lo devuelve al de por defecto.
@@ -69,14 +88,7 @@ export async function irA(page: Page, ruta: string, rol?: Rol): Promise<void> {
     // Rutas sin entrada en el menu (p. ej. el banco del kernel).
     await page.goto(ruta);
   } else if (new URL(page.url()).pathname !== ruta) {
-    // En movil la navegacion vive detras del conmutador: hay que abrirla,
-    // igual que haria una persona.
-    const enlace = page.locator(`a[data-ruta="${id}"]`).first();
-    if (!(await enlace.isVisible())) {
-      await page.getByRole('button', { name: /Navegación/ }).first().click();
-      await expect(enlace).toBeVisible();
-    }
-    await enlace.click();
+    await navegarPorMenu(page, ruta);
   }
 
   await page.waitForFunction((r) => window.location.pathname === r, ruta);

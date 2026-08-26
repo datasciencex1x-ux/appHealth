@@ -55,7 +55,7 @@
   border: 0;
   background: transparent;
   padding: 0 var(--e3);
-  min-height: calc(var(--objetivo-tactil) * 0.63);
+  min-height: var(--alto-control-sm);
   font-size: var(--texto-2xs);
   font-family: var(--fuente-lectura);
   font-weight: var(--peso-medio);

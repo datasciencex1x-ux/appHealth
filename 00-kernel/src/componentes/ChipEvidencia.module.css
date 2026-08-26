@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--e2);
-  min-height: 26px;
+  min-height: var(--alto-control-sm);
   padding: 2px var(--e3);
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--radio-pastilla);
