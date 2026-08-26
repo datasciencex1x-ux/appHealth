@@ -15,7 +15,8 @@
     "verifica-invariantes": "node scripts/verifica-invariantes.mjs",
     "verifica": "npm run typecheck && npm run verifica-invariantes && npm run verifica-requisitos && npm run test",
     "requisitos": "node scripts/genera-requisitos.mjs",
-    "verifica-requisitos": "node scripts/genera-requisitos.mjs --verifica"
+    "verifica-requisitos": "node scripts/genera-requisitos.mjs --verifica",
+    "pendientes": "node scripts/genera-pendientes.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.59.16",
