@@ -1,0 +1,145 @@
+.pagina { display: flex; flex-direction: column; gap: var(--e5); max-width: 1280px; }
+.seccion { display: flex; flex-direction: column; gap: var(--e5); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: var(--e5); }
+
+/* ---------- Dictamen ---------- */
+.dictamen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+  padding: var(--e5);
+  border: 1px solid;
+  border-left-width: 4px;
+  border-radius: var(--radio-contenedor);
+}
+.dictamen[data-dictamen='apto'] { border-color: var(--sem-normal); background: var(--sem-normal-suave); }
+.dictamen[data-dictamen='apto_con_condiciones'] { border-color: var(--sem-atencion); background: var(--sem-atencion-suave); }
+.dictamen[data-dictamen='no_apto'] { border-color: var(--sem-riesgo); background: var(--sem-riesgo-suave); }
+.tituloDictamen {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-display);
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+}
+.firma { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-2); }
+.caducidad { font-family: var(--fuente-datos); font-size: var(--texto-xs); }
+.caducidad[data-vencido='true'] { color: var(--sem-riesgo); font-weight: var(--peso-fuerte); }
+.condiciones { margin: 0; padding-left: 1.1em; font-size: var(--texto-sm); color: var(--texto-1); line-height: 1.6; }
+
+/* ---------- Valor de laboratorio ---------- */
+.laboratorio {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.4fr) auto minmax(160px, 1fr) auto;
+  gap: var(--e3) var(--e4);
+  align-items: center;
+  padding: var(--e3) var(--e4);
+  border-bottom: 1px solid var(--linea-sutil);
+}
+@media (max-width: 780px) { .laboratorio { grid-template-columns: 1fr; } }
+.nombreLab { display: flex; flex-direction: column; gap: 1px; }
+.variableLab { font-family: var(--fuente-lectura); font-weight: var(--peso-medio); font-size: var(--texto-sm); }
+.fuenteLab { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); line-height: 1.4; }
+.rangoLab { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-2); }
+.marcaDeportiva {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 var(--e2);
+  border: 1px solid var(--dom-R);
+  border-radius: var(--radio-pastilla);
+  color: var(--dom-R);
+  font-size: var(--texto-2xs);
+  white-space: nowrap;
+}
+
+/* ---------- Linea de tiempo de lesiones ---------- */
+.lesion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--dom-K);
+  border-radius: var(--radio-control);
+  background: var(--superficie-0);
+}
+.lesion[data-recidiva='true'] { border-left-color: var(--sem-riesgo); background: var(--sem-riesgo-suave); }
+.lesion[data-activa='true'] { box-shadow: var(--sombra-2); }
+.cabeceraLesion { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; }
+.regionLesion { font-family: var(--fuente-display); font-weight: var(--peso-fuerte); font-size: var(--texto-sm); }
+.codigoLesion { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }
+.atributosLesion { display: flex; flex-wrap: wrap; gap: var(--e2); }
+
+/* ---------- RTP ---------- */
+.fase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+  padding: var(--e4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: var(--superficie-0);
+}
+.fase[data-estado='completada'] { border-left: 3px solid var(--sem-normal); }
+.fase[data-estado='en_curso'] { border-left: 3px solid var(--sem-atencion); background: var(--sem-atencion-suave); }
+.fase[data-estado='pendiente'] { border-left: 3px dashed var(--linea-fuerte); opacity: 0.9; }
+.criterio { display: flex; align-items: flex-start; gap: var(--e3); font-size: var(--texto-xs); flex-wrap: wrap; }
+.decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: var(--superficie-1);
+}
+.desacuerdo {
+  padding: var(--e3);
+  border-left: 3px solid var(--sem-atencion);
+  background: var(--sem-atencion-suave);
+  font-size: var(--texto-xs);
+  border-radius: var(--radio-control-sm);
+}
+
+/* ---------- Escalado ---------- */
+.escalado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+  padding: var(--e5);
+  border: 2px solid var(--sem-riesgo);
+  border-radius: var(--radio-contenedor);
+  background: var(--sem-riesgo-suave);
+}
+.escaladoTitulo { font-family: var(--fuente-display); font-weight: var(--peso-display); font-size: var(--texto-md); display: flex; align-items: center; gap: var(--e2); }
+.canal { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-2); }
+
+/* ---------- Ciclo ---------- */
+.ciclo { display: flex; flex-wrap: wrap; gap: 2px; }
+.diaCiclo { width: 12px; height: 22px; border-radius: 2px; }
+.diaCiclo[data-fase='menstrual'] { background: var(--dom-P); }
+.diaCiclo[data-fase='folicular'] { background: var(--dom-P-suave); border: 1px solid var(--dom-P); }
+.diaCiclo[data-fase='ovulatoria'] { background: var(--dom-K); }
+.diaCiclo[data-fase='lutea'] { background: var(--dom-K-suave); border: 1px solid var(--dom-K); }
+.diaCiclo[data-fase='no_registrado'] {
+  background-image: repeating-linear-gradient(45deg, var(--dato-trama) 0 1px, transparent 1px 5px);
+  border: 1px dashed var(--linea-fuerte);
+}
+.leyendaCiclo { display: flex; flex-wrap: wrap; gap: var(--e4); font-size: var(--texto-2xs); color: var(--texto-2); }
+.itemLeyenda { display: inline-flex; align-items: center; gap: var(--e2); }
+
+.nota { font-size: var(--texto-xs); color: var(--texto-2); line-height: 1.55; max-width: var(--ancho-max-lectura); }
+.avisoIA {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e3);
+  padding: var(--e4);
+  border: 1px solid var(--linea-fuerte);
+  border-left-width: 3px;
+  border-radius: var(--radio-control);
+  background: var(--superficie-1);
+  font-size: var(--texto-xs);
+  line-height: 1.55;
+}

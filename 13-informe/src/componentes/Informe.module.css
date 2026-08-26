@@ -1,0 +1,123 @@
+.pagina { display: flex; flex-direction: column; gap: var(--e5); max-width: 1180px; }
+.disposicion { display: grid; grid-template-columns: minmax(240px, 300px) 1fr; gap: var(--e5); align-items: start; }
+@media (max-width: 900px) { .disposicion { grid-template-columns: 1fr; } }
+.texto { font-size: var(--texto-sm); color: var(--texto-2); line-height: 1.65; max-width: 72ch; }
+.metaNota { font-size: var(--texto-2xs); color: var(--texto-3); line-height: 1.5; }
+.opciones { display: flex; flex-direction: column; gap: var(--e3); }
+.grupoOpciones { display: flex; flex-direction: column; gap: var(--e2); }
+.tituloGrupo {
+  font-size: var(--texto-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-3);
+}
+.casilla { display: flex; gap: var(--e2); align-items: baseline; font-size: var(--texto-sm); color: var(--texto-1); }
+
+/* ============ Documento ============ */
+.documento {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e5);
+  padding: var(--e6);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-contenedor);
+  background: var(--superficie-0);
+}
+.portada { display: flex; flex-direction: column; gap: var(--e2); border-bottom: 1px solid var(--linea-fuerte); padding-bottom: var(--e4); }
+.tituloInforme {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-display);
+  letter-spacing: var(--interletra-display);
+  color: var(--texto-1);
+}
+.subtituloInforme { font-size: var(--texto-sm); color: var(--texto-2); }
+.seccion { display: flex; flex-direction: column; gap: var(--e3); break-inside: avoid; }
+.tituloSeccion {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-fuerte);
+  color: var(--texto-1);
+  display: flex;
+  gap: var(--e2);
+  align-items: baseline;
+}
+.avisoSeccion {
+  font-size: var(--texto-xs);
+  color: var(--texto-2);
+  border-left: 3px solid var(--sem-atencion);
+  padding-left: var(--e3);
+  line-height: 1.6;
+}
+
+/* ============ Ausencia declarada de un dominio ============ */
+.omitido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--radio-contenedor);
+  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--dato-trama) 5px 6px);
+  break-inside: avoid;
+}
+.tituloOmitido { font-family: var(--fuente-display); font-size: var(--texto-md); font-weight: var(--peso-fuerte); }
+
+/* ============ Valores con procedencia ============ */
+.tablaValores { width: 100%; }
+.tablaValores td, .tablaValores th { vertical-align: top; }
+.numero { font-family: var(--fuente-datos); white-space: nowrap; }
+.procedencia { font-size: var(--texto-2xs); color: var(--texto-3); line-height: 1.5; }
+
+/* ============ Contenido de IA ============ */
+.bloqueIa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+  padding: var(--e4);
+  border: 1px solid var(--linea-fuerte);
+  border-left: 3px solid var(--dom-P);
+  border-radius: var(--radio-contenedor);
+  break-inside: avoid;
+}
+.marcaIa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  font-size: var(--texto-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-3);
+}
+.validacion { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-2); }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; }
+
+/* ============ Excluidas ============ */
+.excluida {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--e3) 0;
+  border-top: 1px solid var(--linea);
+}
+
+/* ============ Pie permanente ============ */
+.pieInforme {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+  padding-top: var(--e4);
+  border-top: 1px solid var(--linea-fuerte);
+  font-size: var(--texto-2xs);
+  color: var(--texto-3);
+  line-height: 1.6;
+}
+
+/* ============ Impresion ============ */
+@media print {
+  .opciones, .noImprimir { display: none !important; }
+  .disposicion { grid-template-columns: 1fr; }
+  .documento { border: none; padding: 0; background: #fff; }
+  .seccion, .omitido, .bloqueIa, figure, table { break-inside: avoid; }
+  .pieInforme { break-before: avoid; }
+}

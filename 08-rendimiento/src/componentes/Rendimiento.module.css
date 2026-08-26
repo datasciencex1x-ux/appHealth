@@ -1,0 +1,107 @@
+.pagina { display: flex; flex-direction: column; gap: var(--e5); max-width: 1280px; }
+.seccion { display: flex; flex-direction: column; gap: var(--e5); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--e5); }
+
+.limitaciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--sem-atencion);
+  border-left-width: 3px;
+  border-radius: var(--radio-control);
+  background: var(--sem-atencion-suave);
+}
+.tituloLimitaciones {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-fuerte);
+  font-size: var(--texto-sm);
+  color: var(--texto-1);
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+}
+.listaLimitaciones { margin: 0; padding-left: 1.1em; font-size: var(--texto-xs); color: var(--texto-1); line-height: 1.55; }
+.listaLimitaciones li { margin-bottom: 3px; }
+.etiquetaNoUmbral {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  align-self: flex-start;
+  padding: 2px var(--e3);
+  border: 1px solid var(--sem-riesgo);
+  border-radius: var(--radio-pastilla);
+  background: var(--sem-riesgo-suave);
+  color: var(--sem-riesgo);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  text-transform: uppercase;
+  letter-spacing: var(--interletra-etiqueta);
+}
+
+.bloque { display: flex; flex-direction: column; gap: var(--e2); }
+.etiqueta {
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  letter-spacing: var(--interletra-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+.cifra {
+  font-family: var(--fuente-datos);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-fuerte);
+  color: var(--texto-1);
+}
+.unidad { font-size: var(--texto-2xs); color: var(--texto-2); margin-left: var(--e2); }
+.nota { font-size: var(--texto-2xs); color: var(--texto-3); line-height: 1.45; max-width: 60ch; }
+
+.leyendaClases { display: flex; flex-wrap: wrap; gap: var(--e4); font-size: var(--texto-2xs); color: var(--texto-2); }
+.itemLeyenda { display: inline-flex; align-items: center; gap: var(--e2); }
+.muestraPrescrito {
+  width: 14px;
+  height: 10px;
+  background: repeating-linear-gradient(45deg, var(--prescrito) 0 1.5px, transparent 1.5px 5px);
+  border: 1px solid var(--prescrito);
+  display: inline-block;
+}
+.muestraEjecutado { width: 10px; height: 10px; border-radius: 50%; background: var(--ejecutado); display: inline-block; }
+.muestraDesviacion {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid var(--desviacion);
+  display: inline-block;
+}
+
+.asimetria { display: flex; flex-direction: column; gap: var(--e3); }
+.barraAsimetria {
+  position: relative;
+  height: 26px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control-sm);
+  background: var(--superficie-1);
+  overflow: hidden;
+}
+.zonaError { position: absolute; top: 0; bottom: 0; background: var(--superficie-3); }
+.marcaAsimetria { position: absolute; top: 2px; bottom: 2px; width: 3px; border-radius: 2px; }
+.marcaAsimetria[data-hallazgo='true'] { background: var(--sem-atencion); }
+.marcaAsimetria[data-hallazgo='false'] { background: var(--texto-3); }
+.centroBarra { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--linea-fuerte); }
+.etiquetasBarra { display: flex; justify-content: space-between; font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }
+
+.protocolos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--e4); }
+.protocolo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: var(--superficie-1);
+}
+.nombreProtocolo { font-family: var(--fuente-display); font-weight: var(--peso-fuerte); font-size: var(--texto-sm); }
+.versionProtocolo { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }

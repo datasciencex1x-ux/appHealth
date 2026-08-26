@@ -1,0 +1,163 @@
+.pagina { display: flex; flex-direction: column; gap: var(--e5); max-width: 1180px; }
+.seccion { display: flex; flex-direction: column; gap: var(--e5); }
+
+/* ============ Vía de riesgo · pantalla dedicada ============ */
+.viaRiesgo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e6);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--e7) var(--e6);
+}
+.tituloVia {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-display);
+  letter-spacing: var(--interletra-display);
+  color: var(--texto-1);
+  line-height: 1.25;
+}
+.parrafoVia {
+  font-size: var(--texto-md);
+  line-height: 1.7;
+  color: var(--texto-1);
+  max-width: 60ch;
+}
+.contacto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e5);
+  border: 1px solid var(--linea-fuerte);
+  border-left: 3px solid var(--dom-P);
+  border-radius: var(--radio-contenedor);
+  background: var(--superficie-0);
+}
+.nombreContacto {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-fuerte);
+}
+.telefono {
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-fuerte);
+  color: var(--texto-1);
+  letter-spacing: 0.02em;
+}
+.detalleContacto { font-size: var(--texto-sm); color: var(--texto-2); line-height: 1.55; }
+.constancia {
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  color: var(--texto-3);
+  line-height: 1.5;
+  padding-top: var(--e4);
+  border-top: 1px solid var(--linea);
+}
+.accionesVia { display: flex; flex-wrap: wrap; gap: var(--e3); }
+
+/* ============ Visibilidad ============ */
+.visibilidad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--dom-P);
+  border-left-width: 3px;
+  border-radius: var(--radio-control);
+  background: var(--dom-P-suave);
+}
+.tituloVisibilidad {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-fuerte);
+  font-size: var(--texto-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+}
+.lineaVisibilidad {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e3);
+  font-size: var(--texto-xs);
+  color: var(--texto-1);
+  line-height: 1.5;
+}
+.rolVisibilidad { font-weight: var(--peso-fuerte); min-width: 190px; }
+
+/* ============ Resultados ============ */
+.resultado {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) auto minmax(200px, 1.4fr);
+  gap: var(--e3) var(--e4);
+  align-items: baseline;
+  padding: var(--e3) var(--e4);
+  border-bottom: 1px solid var(--linea-sutil);
+}
+@media (max-width: 760px) { .resultado { grid-template-columns: 1fr; } }
+.instrumento { display: flex; flex-direction: column; gap: 1px; }
+.nombreInstrumento { font-family: var(--fuente-lectura); font-weight: var(--peso-medio); font-size: var(--texto-sm); }
+.versionInstrumento { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }
+.puntuacion {
+  font-family: var(--fuente-datos);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-fuerte);
+}
+.corte { font-size: var(--texto-xs); color: var(--texto-2); line-height: 1.45; }
+.noRespondido {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: 1px var(--e3);
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--radio-control-sm);
+  background-image: repeating-linear-gradient(45deg, var(--dato-trama) 0 1px, transparent 1px 6px);
+  font-size: var(--texto-2xs);
+  color: var(--texto-3);
+}
+
+/* ============ Diario ============ */
+.diario { display: flex; flex-wrap: wrap; gap: 2px; }
+.diaDiario {
+  width: 12px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--dom-P);
+}
+.diaDiario[data-vacio='true'] {
+  background: transparent;
+  border: 1px dashed var(--linea-fuerte);
+  background-image: repeating-linear-gradient(45deg, var(--dato-trama) 0 1px, transparent 1px 5px);
+}
+.formulario { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--e4); align-items: end; }
+
+/* ============ Notas y habilidades ============ */
+.nota {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--dom-P);
+  border-radius: var(--radio-control);
+  background: var(--superficie-0);
+  font-size: var(--texto-sm);
+  line-height: 1.6;
+}
+.metaNota { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); }
+.habilidad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: var(--superficie-1);
+}
+.hito { display: flex; align-items: baseline; gap: var(--e3); font-size: var(--texto-xs); }
+.fechaHito { font-family: var(--fuente-datos); font-size: var(--texto-2xs); color: var(--texto-3); min-width: 96px; }
+
+.texto { font-size: var(--texto-xs); color: var(--texto-2); line-height: 1.6; max-width: var(--ancho-max-lectura); }
+.derivado { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; }

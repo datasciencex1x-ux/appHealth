@@ -1,0 +1,109 @@
+.raiz {
+  display: inline-flex;
+  flex-direction: column;
+  gap: calc(var(--e1) + 1px);
+  min-width: 0;
+}
+.raiz[data-orientacion='fila'] {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--e2);
+}
+
+.etiqueta {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-xs);
+  color: var(--texto-2);
+  line-height: 1.3;
+}
+
+.linea {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e2);
+  min-width: 0;
+}
+
+.cifra {
+  font-family: var(--fuente-datos);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--interletra-datos);
+  font-weight: var(--peso-medio);
+  color: var(--texto-1);
+  white-space: nowrap;
+}
+.raiz[data-tamano='sm'] .cifra { font-size: var(--texto-sm); }
+.raiz[data-tamano='md'] .cifra { font-size: var(--texto-md); }
+.raiz[data-tamano='lg'] .cifra { font-size: var(--texto-xl); font-weight: var(--peso-fuerte); }
+.raiz[data-tamano='xl'] .cifra { font-size: var(--texto-2xl); font-weight: var(--peso-fuerte); font-family: var(--fuente-display); }
+
+.unidad {
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  color: var(--texto-2);
+  white-space: nowrap;
+  letter-spacing: var(--interletra-etiqueta);
+}
+.raiz[data-tamano='lg'] .unidad,
+.raiz[data-tamano='xl'] .unidad { font-size: var(--texto-xs); }
+
+/* Estado insuficiente / baja confianza: subrayado ondulado sobre la cifra */
+.raiz[data-marcado='true'] .cifra {
+  text-decoration: underline wavy var(--sem-insuficiente);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+/* No medido: NUNCA en blanco, NUNCA en cero. Trama diagonal + borde discontinuo. */
+.noMedido {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: var(--e1) var(--e3);
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--radio-control-sm);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--dato-trama) 0 1.5px,
+    transparent 1.5px 6px
+  );
+  color: var(--texto-2);
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-xs);
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e1) var(--e3);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-2xs);
+  color: var(--texto-3);
+  line-height: 1.35;
+}
+.meta > span { display: inline-flex; align-items: center; gap: 3px; }
+
+.separador { color: var(--linea-fuerte); }
+
+.incertidumbre { color: var(--texto-2); white-space: nowrap; }
+
+.caducado {
+  color: var(--sem-atencion);
+  font-weight: var(--peso-medio);
+}
+
+.ausencia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: var(--e1) var(--e3);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--texto-3);
+  border-radius: var(--radio-control-sm);
+  background: var(--superficie-1);
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-xs);
+  color: var(--texto-2);
+}

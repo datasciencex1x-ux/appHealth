@@ -1,0 +1,53 @@
+.raiz {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--e1);
+  font-family: var(--fuente-datos);
+  font-size: var(--texto-xs);
+}
+.linea { display: inline-flex; align-items: center; gap: var(--e2); }
+
+.delta {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--peso-fuerte);
+  font-size: var(--texto-sm);
+}
+/* Solo se colorea un cambio que supera el error de medida. */
+.raiz[data-tipo='cambio'][data-direccion='sube'] .delta { color: var(--sem-atencion); }
+.raiz[data-tipo='cambio'][data-direccion='baja'] .delta { color: var(--sem-esperable); }
+.raiz[data-tipo='sin_cambio_detectable'] .delta { color: var(--texto-2); font-weight: var(--peso-normal); }
+
+.nota {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-2xs);
+  color: var(--texto-3);
+  max-width: 42ch;
+  line-height: 1.4;
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e2);
+  padding: var(--e2) var(--e3);
+  border: 1px solid var(--sem-riesgo);
+  border-left-width: 3px;
+  border-radius: var(--radio-control-sm);
+  background: var(--sem-riesgo-suave);
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-xs);
+  color: var(--texto-1);
+  max-width: 46ch;
+  line-height: 1.4;
+}
+
+.flecha { color: inherit; }
+
+.sinDato {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  color: var(--texto-3);
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-xs);
+}

@@ -1,0 +1,152 @@
+/* A-Health · base. Reinicio minimo + reglas transversales de accesibilidad. */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto-1);
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-base);
+  line-height: var(--altura-linea-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis-weight: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: var(--interletra-display);
+  line-height: var(--altura-linea-ajustada);
+  margin: 0;
+  color: var(--texto-1);
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+/* Cifras: siempre tabulares para que las columnas no bailen */
+[data-dato], .dato, output, td[data-numerico], th[data-numerico] {
+  font-family: var(--fuente-datos);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--interletra-datos);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+a { color: var(--acento-texto); text-underline-offset: 0.18em; }
+
+/* Foco visible SIEMPRE. Nunca se suprime sin sustituto. */
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: var(--radio-control-sm);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+svg { display: block; }
+
+table { border-collapse: collapse; }
+
+/* Contenido solo para tecnologia de apoyo. NUNCA display:none. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enlace de salto al contenido (RF-SHL-011) */
+.salto-contenido {
+  position: absolute;
+  left: var(--e4);
+  top: calc(-1 * var(--e9));
+  z-index: var(--z-emergente);
+  padding: var(--e3) var(--e5);
+  background: var(--superficie-0);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-control);
+  box-shadow: var(--sombra-3);
+  font-weight: var(--peso-fuerte);
+  transition: top var(--dur-rapida) var(--curva);
+}
+.salto-contenido:focus { top: var(--e4); }
+
+::selection { background: var(--acento-suave); }
+
+/* Barras de desplazamiento discretas, no invisibles */
+* { scrollbar-width: thin; scrollbar-color: var(--linea-fuerte) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: var(--linea-fuerte);
+  border-radius: var(--radio-pastilla);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Objetivos tactiles (§10, RF-ATL-005, RF-REG-007)
+ *
+ * En un dispositivo tactil TODO control accionable mide al menos 44 px de
+ * alto. No se aplica con raton: alli manda la densidad alta del §6, que es un
+ * requisito propio (RF-TRI-008). Un dedo no tiene la precision de un cursor, y
+ * la densidad no puede pagarse con la accesibilidad de quien usa el movil.
+ * ------------------------------------------------------------------ */
+@media (pointer: coarse) {
+  button,
+  select,
+  summary,
+  [role='tab'],
+  [role='button'],
+  a[href] {
+    min-height: var(--objetivo-tactil);
+  }
+
+  /* Un enlace dentro de texto en flujo NO es un objetivo tactil: estirarlo
+     rompe el interlineado del parrafo y no gana nada. */
+  p a[href],
+  li a[href],
+  caption a[href],
+  td a[href],
+  th a[href],
+  label a[href] {
+    min-height: 0;
+  }
+}
+
+/* Impresion y exportacion: fondo blanco, tinta oscura, sin sombras (RF-INF-004) */
+@media print {
+  :root { --fondo: #ffffff; }
+  body { background: #ffffff; color: #000000; }
+  .no-imprimir { display: none !important; }
+  * { box-shadow: none !important; }
+}

@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vitest/globals", "node"],
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false,
+
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true,
+
+    "baseUrl": ".",
+    "paths": {
+      "@ah/kernel": ["00-kernel/src/index.ts"],
+      "@ah/kernel/demo": ["00-kernel/src/demo/KernelDemo.tsx"],
+      "@ah/kernel/*": ["00-kernel/src/*"],
+      "@ah/shell": ["01-shell/src/index.ts"],
+      "@ah/triaje": ["02-triaje/src/index.ts"],
+      "@ah/firma": ["03-firma/src/index.ts"],
+      "@ah/atleta": ["04-atleta/src/index.ts"],
+      "@ah/registro": ["05-registro/src/index.ts"],
+      "@ah/composicion": ["06-composicion/src/index.ts"],
+      "@ah/plan": ["07-plan-nutricional/src/index.ts"],
+      "@ah/rendimiento": ["08-rendimiento/src/index.ts"],
+      "@ah/clinica": ["09-clinica/src/index.ts"],
+      "@ah/psicologia": ["10-psicologia/src/index.ts"],
+      "@ah/dispositivos": ["11-dispositivos/src/index.ts"],
+      "@ah/consentimiento": ["12-consentimiento/src/index.ts"],
+      "@ah/informe": ["13-informe/src/index.ts"],
+      "@ah/estados": ["14-estados/src/index.ts"],
+      "@ah/ia": ["15-ia/src/index.ts"]
+    }
+  },
+  "include": ["app", "00-kernel", "01-shell", "02-triaje", "03-firma", "04-atleta", "05-registro", "06-composicion", "07-plan-nutricional", "08-rendimiento", "09-clinica", "10-psicologia", "11-dispositivos", "12-consentimiento", "13-informe", "14-estados", "15-ia", "vite.config.ts"],
+  "exclude": ["**/*.spec.ts", "e2e"]
+}
